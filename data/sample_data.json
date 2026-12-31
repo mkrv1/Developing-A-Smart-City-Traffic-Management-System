@@ -1,0 +1,55 @@
+{
+  "intersections": [
+    {
+      "id": "I1",
+      "name": "Station"
+    },
+    {
+      "id": "I2",
+      "name": "Market"
+    },
+    {
+      "id": "I3",
+      "name": "Hospital"
+    }
+  ],
+  "roads": [
+    {
+      "id": "R1",
+      "name": "Station Road",
+      "start": "I1",
+      "end": "I2",
+      "distance": 1.2
+    },
+    {
+      "id": "R2",
+      "name": "Market Street",
+      "start": "I2",
+      "end": "I3",
+      "distance": 0.8
+    },
+    {
+      "id": "R3",
+      "name": "Ring Road",
+      "start": "I1",
+      "end": "I3",
+      "distance": 2.5
+    }
+  ],
+  "traffic": [
+    {
+      "road_id": "R1",
+      "level": "high",
+      "updated_at": "2026-12-31T09:00:00"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "N1",
+      "road_id": "R1",
+      "description": "Broken-down car",
+      "severity": "medium",
+      "active": true
+    }
+  ]
+}
