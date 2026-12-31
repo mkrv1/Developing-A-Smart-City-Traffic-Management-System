@@ -6,3 +6,6 @@ venv/
 htmlcov/
 .pytest_cache/
 .idea/workspace.xml
+
+# Working data file written by the menu (sample_data.json stays clean)
+data/traffic_data.json
