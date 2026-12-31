@@ -1,55 +1,32 @@
 {
   "intersections": [
-    {
-      "id": "I1",
-      "name": "Station"
-    },
-    {
-      "id": "I2",
-      "name": "Market"
-    },
-    {
-      "id": "I3",
-      "name": "Hospital"
-    }
+    {"id": "I1", "name": "Station"},
+    {"id": "I2", "name": "Market"},
+    {"id": "I3", "name": "Hospital"},
+    {"id": "I4", "name": "School"},
+    {"id": "I5", "name": "Stadium"}
   ],
   "roads": [
-    {
-      "id": "R1",
-      "name": "Station Road",
-      "start": "I1",
-      "end": "I2",
-      "distance": 1.2
-    },
-    {
-      "id": "R2",
-      "name": "Market Street",
-      "start": "I2",
-      "end": "I3",
-      "distance": 0.8
-    },
-    {
-      "id": "R3",
-      "name": "Ring Road",
-      "start": "I1",
-      "end": "I3",
-      "distance": 2.5
-    }
+    {"id": "R1", "name": "Station Road", "start": "I1", "end": "I2", "distance": 1.2},
+    {"id": "R2", "name": "Market Street", "start": "I2", "end": "I3", "distance": 0.8},
+    {"id": "R3", "name": "Ring Road", "start": "I1", "end": "I3", "distance": 2.5},
+    {"id": "R4", "name": "Hospital Lane", "start": "I3", "end": "I4", "distance": 1.5},
+    {"id": "R5", "name": "School Avenue", "start": "I2", "end": "I4", "distance": 2.0},
+    {"id": "R6", "name": "Stadium Way", "start": "I4", "end": "I5", "distance": 3.0},
+    {"id": "R7", "name": "Bypass", "start": "I1", "end": "I5", "distance": 6.5}
   ],
   "traffic": [
-    {
-      "road_id": "R1",
-      "level": "high",
-      "updated_at": "2026-12-31T09:00:00"
-    }
+    {"road_id": "R1", "level": "high", "updated_at": "2026-12-31T09:00:00"},
+    {"road_id": "R1", "level": "medium", "updated_at": "2026-12-31T09:30:00"},
+    {"road_id": "R2", "level": "low", "updated_at": "2026-12-31T09:15:00"},
+    {"road_id": "R3", "level": "medium", "updated_at": "2026-12-31T08:45:00"},
+    {"road_id": "R4", "level": "high", "updated_at": "2026-12-31T09:20:00"},
+    {"road_id": "R5", "level": "low", "updated_at": "2026-12-31T07:00:00"}
   ],
   "incidents": [
-    {
-      "id": "N1",
-      "road_id": "R1",
-      "description": "Broken-down car",
-      "severity": "medium",
-      "active": true
-    }
+    {"id": "N1", "road_id": "R1", "description": "Broken-down car", "severity": "medium", "active": true},
+    {"id": "N2", "road_id": "R4", "description": "Lorry overturned, road closed", "severity": "high", "active": true},
+    {"id": "N3", "road_id": "R2", "description": "Pothole repaired", "severity": "low", "active": false},
+    {"id": "N4", "road_id": "R6", "description": "Lane closed for roadworks", "severity": "low", "active": true}
   ]
 }
