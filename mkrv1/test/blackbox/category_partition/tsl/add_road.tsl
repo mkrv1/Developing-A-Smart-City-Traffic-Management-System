@@ -1,0 +1,42 @@
+
+Test Case 1  		<error>
+   Road ID :  already used
+
+
+Test Case 2  		<error>
+   Road ID :  blank
+
+
+Test Case 3  		<error>
+   Name :  empty
+
+
+Test Case 4  		<error>
+   Distance :  zero
+
+
+Test Case 5  		<error>
+   Distance :  over maximum
+
+
+Test Case 6  		<error>
+   Ends :  same
+
+
+Test Case 7  		<error>
+   Ends :  unknown
+
+
+Test Case 8  		(Key = 1.1.1.1.)
+   Road ID  :  new
+   Name     :  text
+   Distance :  normal
+   Ends     :  different
+
+
+Test Case 9  		(Key = 1.1.3.1.)
+   Road ID  :  new
+   Name     :  text
+   Distance :  maximum
+   Ends     :  different
+
