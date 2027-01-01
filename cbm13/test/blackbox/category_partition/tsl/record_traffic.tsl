@@ -1,0 +1,38 @@
+
+Test Case 1  		<error>
+   Road :  unknown
+
+
+Test Case 2  		<error>
+   Road :  blank
+
+
+Test Case 3  		<error>
+   Level :  invalid
+
+
+Test Case 4  		<error>
+   Time :  not ISO
+
+
+Test Case 5  		<error>
+   Time :  not text
+
+
+Test Case 6  		<error>
+   Time :  with time zone
+
+
+Test Case 7  		(Key = 1.1.1.1.)
+   Road            :  existing
+   Earlier records :  none
+   Level           :  valid
+   Time            :  ISO text
+
+
+Test Case 8  		(Key = 1.2.1.1.)
+   Road            :  existing
+   Earlier records :  some
+   Level           :  valid
+   Time            :  ISO text
+
