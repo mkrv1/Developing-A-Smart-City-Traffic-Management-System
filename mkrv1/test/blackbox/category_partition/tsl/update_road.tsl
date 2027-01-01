@@ -1,0 +1,38 @@
+
+Test Case 1  		<error>
+   Road :  unknown road
+
+
+Test Case 2  		<error>
+   Changes :  empty
+
+
+Test Case 3  		<error>
+   Changes :  not a dict
+
+
+Test Case 4  		<error>
+   Field :  the ID
+
+
+Test Case 5  		<error>
+   Field :  unknown field
+
+
+Test Case 6  		<error>
+   New value :  invalid
+
+
+Test Case 7  		(Key = 1.1.1.1.)
+   Road      :  existing
+   Changes   :  one field
+   Field     :  allowed
+   New value :  valid
+
+
+Test Case 8  		(Key = 1.2.1.1.)
+   Road      :  existing
+   Changes   :  several fields
+   Field     :  allowed
+   New value :  valid
+

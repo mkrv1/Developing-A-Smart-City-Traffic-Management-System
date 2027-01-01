@@ -116,16 +116,32 @@ def validate_road(data, road):
     raise NotImplementedError("validate_road")
 
 
-def update_road(data, road_id, changes):
-    """Update a road's details.                        Story #25, Sprint 3
+def update_road(data: dict, road_id: str, changes: dict) -> dict:
+    """Update a road's name, start, end or distance and return the road.
 
-    Only "name", "start", "end" and "distance" may change. Validate the
-    changed copy first, so a failed update leaves the road unchanged.
-    Returns the updated road.
-    Errors (ValueError): the road does not exist; changes is empty or not a
-    dict; changes tries to set "id"; an unknown field; the result is invalid.
+    The changed road is validated before anything is changed, so a failed
+    update leaves the road as it was. Raises ValueError if the road does not
+    exist, changes is empty or not a dict, it tries to change the ID, it has
+    an unknown field, or the result is not a valid road.
     """
-    raise NotImplementedError("update_road")
+    road = find_road(data, road_id)
+    if road is None:
+        raise ValueError(f"Road {road_id} does not exist.")
+    if not isinstance(changes, dict) or not changes:
+        raise ValueError("Changes must be a non-empty dictionary.")
+    if "id" in changes:
+        raise ValueError("A road's ID cannot be changed.")
+    unknown = [field for field in changes if field not in UPDATABLE_FIELDS]
+    if unknown:
+        raise ValueError("Unknown road field: " + ", ".join(unknown) + ".")
+    updated = dict(road)
+    updated.update(changes)
+    other_roads = [
+        other for other in data.get("roads", []) if other["id"] != road_id
+    ]
+    validate_road(dict(data, roads=other_roads), updated)
+    road.update(changes)
+    return road
 
 
 def delete_road(data, road_id):
