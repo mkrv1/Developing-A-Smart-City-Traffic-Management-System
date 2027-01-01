@@ -1,0 +1,12 @@
+# Category partition specification for traffic_app.traffic.rank_congested_roads
+Limit:
+    not given.
+    below number of roads.
+    above number of roads.
+    zero.  [error]
+    negative.  [error]
+    not whole.  [error]
+    True or False.  [error]
+Scores:
+    different.
+    some equal.

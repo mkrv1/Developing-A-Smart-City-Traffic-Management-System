@@ -157,16 +157,22 @@ def apply_incident_effects(data, road_id):
     raise NotImplementedError("apply_incident_effects")
 
 
-def rank_congested_roads(data, limit=None):
-    """Rank the most congested roads.                  Story #29, Sprint 3
+def rank_congested_roads(data: dict, limit: Optional[int] = None) -> list:
+    """Return apply_incident_effects results, most congested road first.
 
-    Output: list of apply_incident_effects results, highest score first;
-            equal scores sorted by road ID. limit=None returns all roads,
-            otherwise only the first `limit`.
-    Errors (ValueError): limit is not a whole number (bool counts as not),
-                         or limit is 0 or less.
+    Equal scores are sorted by road ID. limit keeps only the first results.
+    Raises ValueError if limit is not a whole number greater than 0.
     """
-    raise NotImplementedError("rank_congested_roads")
+    if limit is not None:
+        if not isinstance(limit, int) or isinstance(limit, bool):
+            raise ValueError("Limit must be a whole number.")
+        if limit <= 0:
+            raise ValueError("Limit must be greater than 0.")
+    results = [
+        apply_incident_effects(data, road["id"]) for road in list_roads(data)
+    ]
+    results.sort(key=lambda result: (-result["score"], result["road_id"]))
+    return results[:limit]
 
 
 def flag_outdated_traffic(data, now, max_age_minutes):
