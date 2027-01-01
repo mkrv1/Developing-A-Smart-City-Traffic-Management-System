@@ -1,0 +1,40 @@
+
+Test Case 1  		<single>
+   Choice :  exit
+
+
+Test Case 2  		<error>
+   Choice :  not an option
+
+
+Test Case 3  		<error>
+   Typed values :  rejected
+
+
+Test Case 4  		<single>
+   Feature :  unfinished
+
+
+Test Case 5  		(Key = 1.1.1.)
+   Choice       :  traffic update
+   Typed values :  accepted
+   Feature      :  finished
+
+
+Test Case 6  		(Key = 2.1.1.)
+   Choice       :  report incident
+   Typed values :  accepted
+   Feature      :  finished
+
+
+Test Case 7  		(Key = 3.1.1.)
+   Choice       :  congestion summary
+   Typed values :  accepted
+   Feature      :  finished
+
+
+Test Case 8  		(Key = 4.1.1.)
+   Choice       :  suggest route
+   Typed values :  accepted
+   Feature      :  finished
+

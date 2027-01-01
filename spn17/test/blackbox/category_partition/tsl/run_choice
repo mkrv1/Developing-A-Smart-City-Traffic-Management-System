@@ -1,0 +1,14 @@
+# Category partition specification for traffic_app.menu.run_choice
+Choice:
+    traffic update.
+    report incident.
+    congestion summary.
+    suggest route.
+    exit.  [single]
+    not an option.  [error]
+Typed values:
+    accepted.
+    rejected.  [error]
+Feature:
+    finished.
+    unfinished.  [single]
