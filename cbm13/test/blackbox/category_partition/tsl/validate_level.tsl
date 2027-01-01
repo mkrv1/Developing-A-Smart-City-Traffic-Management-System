@@ -1,0 +1,46 @@
+
+Test Case 1  		<error>
+   Level :  None
+
+
+Test Case 2  		<error>
+   Level :  not text
+
+
+Test Case 3  		<error>
+   Level :  empty
+
+
+Test Case 4  		<error>
+   Level :  unknown word
+
+
+Test Case 5  		(Key = 1.1.)
+   Level  :  low
+   Format :  exact
+
+
+Test Case 6  		(Key = 1.2.)
+   Level  :  low
+   Format :  upper case with spaces
+
+
+Test Case 7  		(Key = 2.1.)
+   Level  :  medium
+   Format :  exact
+
+
+Test Case 8  		(Key = 2.2.)
+   Level  :  medium
+   Format :  upper case with spaces
+
+
+Test Case 9  		(Key = 3.1.)
+   Level  :  high
+   Format :  exact
+
+
+Test Case 10 		(Key = 3.2.)
+   Level  :  high
+   Format :  upper case with spaces
+

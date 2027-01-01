@@ -1,28 +1,57 @@
 """Traffic updates and congestion (member B: cbm13).
 
-STARTER FILE: the function bodies are yours to write.
-Rules come from docs/data-formats.md. On bad input, raise ValueError
-with a clear message. Never read or write files here.
-
-Useful:
-    from datetime import datetime
-    from traffic_app.roads import find_road      # member A, merged first
-    LEVELS = ("low", "medium", "high")
+All functions work on the shared ``data`` dict described in
+docs/data-formats.md and raise ValueError with a clear message on bad input.
 """
 
+from datetime import datetime
+from typing import Optional
 
-def validate_level(level):
-    """Validate a traffic level.                       Story #5, Sprint 1
+from traffic_app.roads import find_road, list_roads
 
-    Input:  level - anything the operator typed.
-    Output: the level trimmed and in lowercase, e.g. " High " -> "high".
-    Errors (ValueError):
-        - level is None
-        - level is not a string
-        - level is empty after trimming
-        - level is not one of "low", "medium", "high"
+LEVELS = ("low", "medium", "high")
+LEVEL_SCORES = {"low": 1, "medium": 2, "high": 3}
+MAX_CONGESTION_SCORE = 5
+
+
+def _parse_time(text: str) -> datetime:
+    """Return ISO text as a datetime, or raise ValueError.
+
+    Times with a time zone are rejected: they cannot be compared with the
+    plain local times used everywhere else in the data.
     """
-    raise NotImplementedError("validate_level")
+    try:
+        moment = datetime.fromisoformat(text)
+    except (TypeError, ValueError) as error:
+        raise ValueError(
+            "Time must be ISO text such as 2026-12-31T09:00:00."
+        ) from error
+    if moment.tzinfo is not None:
+        raise ValueError("Time must not include a time zone.")
+    return moment
+
+
+def _require_road(data: dict, road_id: str) -> None:
+    """Raise ValueError if the road does not exist."""
+    if find_road(data, road_id) is None:
+        raise ValueError(f"Road {road_id} does not exist.")
+
+
+def validate_level(level: str) -> str:
+    """Return a traffic level trimmed and in lowercase.
+
+    Raises ValueError if level is None, not text, empty, or not one of LEVELS.
+    """
+    if level is None:
+        raise ValueError("Traffic level is required.")
+    if not isinstance(level, str):
+        raise ValueError("Traffic level must be text.")
+    cleaned = level.strip().lower()
+    if not cleaned:
+        raise ValueError("Traffic level cannot be empty.")
+    if cleaned not in LEVELS:
+        raise ValueError("Traffic level must be low, medium or high.")
+    return cleaned
 
 
 def record_traffic(data, road_id, level, updated_at):
