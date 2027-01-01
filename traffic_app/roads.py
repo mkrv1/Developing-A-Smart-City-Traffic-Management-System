@@ -44,12 +44,9 @@ def add_road(data, road_id, name, start, end, distance):
     raise NotImplementedError("add_road")
 
 
-def list_roads(data):
-    """List all roads.                                 Story #2, Sprint 1
-
-    Output: all roads sorted by id, or [] if there are none.
-    """
-    raise NotImplementedError("list_roads")
+def list_roads(data: dict) -> list:
+    """Return all roads sorted by ID, or an empty list if there are none."""
+    return sorted(data.get("roads", []), key=lambda road: road["id"])
 
 
 def find_road(data: dict, road_id: str) -> Optional[dict]:

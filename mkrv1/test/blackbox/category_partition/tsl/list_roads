@@ -1,0 +1,8 @@
+# Category partition specification for traffic_app.roads.list_roads
+Number of roads:
+    none.  [single]
+    one.  [single]
+    many.
+Stored order:
+    sorted.
+    unsorted.
