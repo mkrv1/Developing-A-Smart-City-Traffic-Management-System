@@ -1,0 +1,12 @@
+# Category partition specification for traffic_app.traffic.get_road_traffic
+Road:
+    existing.
+    unknown.  [error]
+Records for the road:
+    none.  [single]
+    one.  [single]
+    several.
+Order:
+    newest last.
+    newest first.
+    same time.
