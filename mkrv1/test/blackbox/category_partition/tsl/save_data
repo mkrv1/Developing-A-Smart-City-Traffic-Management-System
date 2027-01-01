@@ -1,0 +1,11 @@
+# Category partition specification for traffic_app.storage.save_data
+Path:
+    file name only.
+    with new folder.
+    blank.  [error]
+    not text.  [error]
+Data:
+    sample city.
+    empty city.
+    not a dict.  [error]
+    list missing.  [error]

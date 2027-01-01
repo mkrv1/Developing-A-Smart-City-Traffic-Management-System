@@ -1,0 +1,14 @@
+# Category partition specification for traffic_app.storage.load_data
+Path:
+    text.
+    blank.  [error]
+    not text.  [error]
+File:
+    exists.
+    missing.  [single]
+Content:
+    complete.
+    lists missing.
+    not JSON.  [error]
+    not an object.  [error]
+    value not a list.  [error]
