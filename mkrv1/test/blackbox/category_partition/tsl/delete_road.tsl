@@ -1,0 +1,24 @@
+
+Test Case 1  		<error>
+   Road :  unknown
+
+
+Test Case 2  		<error>
+   Traffic records :  some
+
+
+Test Case 3  		<error>
+   Incidents :  active
+
+
+Test Case 4  		(Key = 1.1.1.)
+   Road            :  existing
+   Traffic records :  none
+   Incidents       :  no incidents
+
+
+Test Case 5  		(Key = 1.1.2.)
+   Road            :  existing
+   Traffic records :  none
+   Incidents       :  resolved only
+

@@ -128,14 +128,24 @@ def update_road(data, road_id, changes):
     raise NotImplementedError("update_road")
 
 
-def delete_road(data, road_id):
-    """Delete a road only if it is unused.             Story #26, Sprint 3
+def delete_road(data: dict, road_id: str) -> dict:
+    """Delete a road only if it is unused, and return the deleted road.
 
-    Removes and returns the road.
-    Errors (ValueError): the road does not exist; it has traffic records;
-    it has an active incident.
+    Raises ValueError if the road does not exist, has traffic records, or
+    has an active incident.
     """
-    raise NotImplementedError("delete_road")
+    road = find_road(data, road_id)
+    if road is None:
+        raise ValueError(f"Road {road_id} does not exist.")
+    if any(record["road_id"] == road_id for record in data.get("traffic", [])):
+        raise ValueError(f"Road {road_id} is in use by traffic records.")
+    if any(
+        incident["road_id"] == road_id and incident.get("active")
+        for incident in data.get("incidents", [])
+    ):
+        raise ValueError(f"Road {road_id} has an active incident.")
+    data["roads"].remove(road)
+    return road
 
 
 def filter_roads(data, intersection_id=None, min_distance=None, max_distance=None):
