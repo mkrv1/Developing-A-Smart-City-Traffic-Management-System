@@ -1,0 +1,11 @@
+# Category partition specification for traffic_app.menu.read_choice
+Text:
+    an option.
+    below the options.  [error]
+    above the options.  [error]
+    decimal.  [error]
+    word.  [error]
+    empty.  [error]
+Spaces:
+    exact.
+    spaces around.

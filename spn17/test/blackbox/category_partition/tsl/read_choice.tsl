@@ -1,0 +1,30 @@
+
+Test Case 1  		<error>
+   Text :  below the options
+
+
+Test Case 2  		<error>
+   Text :  above the options
+
+
+Test Case 3  		<error>
+   Text :  decimal
+
+
+Test Case 4  		<error>
+   Text :  word
+
+
+Test Case 5  		<error>
+   Text :  empty
+
+
+Test Case 6  		(Key = 1.1.)
+   Text   :  an option
+   Spaces :  exact
+
+
+Test Case 7  		(Key = 1.2.)
+   Text   :  an option
+   Spaces :  spaces around
+
