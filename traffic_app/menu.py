@@ -107,22 +107,20 @@ def read_choice(text: str) -> int:
     return choice
 
 
-def run_choice(data, choice):
-    """Connect menu options to features.               Story #11, Sprint 1
+def run_choice(data: dict, choice: int) -> str:
+    """Run a menu option and return the message to print.
 
-    Asks for the inputs each option needs (input()), calls the feature and
-    returns a message string to print.
-        1 -> traffic.record_traffic          2 -> incidents.report_incident
-        3 -> traffic.congestion_summary      4 -> routes.best_route
-        5 -> return "Goodbye."
-    If a feature still raises NotImplementedError, return
-    "<option> is not available yet." instead of crashing.
-    Errors (ValueError): choice not in OPTIONS. Let feature ValueErrors
-    pass up to show_menu.
-    Tip for testing: keep the input() calls in small helpers so tests can
-    replace them.
+    Raises ValueError if choice is not in OPTIONS. ValueErrors from the
+    features pass up to show_menu.
     """
-    raise NotImplementedError("run_choice")
+    if choice not in OPTIONS:
+        raise ValueError(f"{choice} is not an option. Type 1 to 5.")
+    if choice == 5:
+        return "Goodbye."
+    try:
+        return ACTIONS[choice](data)
+    except NotImplementedError:
+        return f"{OPTIONS[choice]} is not available yet."
 
 
 def show_menu():
