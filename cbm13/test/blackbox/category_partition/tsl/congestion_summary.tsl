@@ -1,0 +1,40 @@
+
+Test Case 1  		<single>
+   Roads :  none
+
+
+Test Case 2  		(Key = 2.1.1.)
+   Roads              :  some
+   High roads         :  no high
+   Roads without data :  all have data
+
+
+Test Case 3  		(Key = 2.1.2.)
+   Roads              :  some
+   High roads         :  no high
+   Roads without data :  some have no data
+
+
+Test Case 4  		(Key = 2.2.1.)
+   Roads              :  some
+   High roads         :  under half high
+   Roads without data :  all have data
+
+
+Test Case 5  		(Key = 2.2.2.)
+   Roads              :  some
+   High roads         :  under half high
+   Roads without data :  some have no data
+
+
+Test Case 6  		(Key = 2.3.1.)
+   Roads              :  some
+   High roads         :  half or more high
+   Roads without data :  all have data
+
+
+Test Case 7  		(Key = 2.3.2.)
+   Roads              :  some
+   High roads         :  half or more high
+   Roads without data :  some have no data
+
