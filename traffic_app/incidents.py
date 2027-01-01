@@ -74,12 +74,11 @@ def report_incident(data, incident_id, road_id, description, severity):
     raise NotImplementedError("report_incident")
 
 
-def list_incidents(data):
-    """List all incidents.                             Story #9, Sprint 1
-
-    Output: all incidents sorted by id, or [] if there are none.
-    """
-    raise NotImplementedError("list_incidents")
+def list_incidents(data: dict) -> list:
+    """Return all incidents sorted by ID ([] if there are none)."""
+    return sorted(
+        data.get("incidents", []), key=lambda incident: incident["id"]
+    )
 
 
 def resolve_incident(data, incident_id):
