@@ -1,0 +1,18 @@
+# Category partition specification for traffic_app.routes.score_route
+Route:
+    one road.
+    several joined.
+    several not joined.  [error]
+    empty.  [error]
+Road:
+    open.
+    unknown.  [error]
+    blocked.  [error]
+Traffic:
+    no data.
+    low.
+    medium.
+    high.
+Penalty:
+    no penalty.
+    a penalty.

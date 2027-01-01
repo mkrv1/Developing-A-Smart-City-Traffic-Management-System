@@ -72,16 +72,40 @@ def find_routes(data: dict, start: str, end: str) -> list:
     return sorted(routes, key=lambda route: (len(route), route))
 
 
-def score_route(data, road_ids):
-    """Score a route using distance and traffic.       Story #24, Sprint 2
+def score_route(data: dict, road_ids: list) -> float:
+    """Return a route's score in weighted km. Lower is better.
 
-    score = sum of distance * TRAFFIC_FACTOR[latest level] for each road
-            (no traffic data = factor 1.0), rounded to 2 decimals.
-    Sprint 3: add route_penalty for each road.
-    Errors (ValueError): road_ids is empty; a road does not exist;
-                         consecutive roads do not share an intersection.
+    Each road adds distance * traffic factor + incident penalty. The total is
+    rounded to 2 decimals. Raises ValueError if road_ids is empty, a road does
+    not exist or is blocked by an incident, or two consecutive roads do not
+    share an intersection.
     """
-    raise NotImplementedError("score_route")
+    if not road_ids:
+        raise ValueError("A route needs at least one road.")
+    total = 0.0
+    previous = None
+    for road_id in road_ids:
+        road = find_road(data, road_id)
+        if road is None:
+            raise ValueError(f"Road {road_id} does not exist.")
+        if previous is not None and not {
+            previous["start"],
+            previous["end"],
+        } & {road["start"], road["end"]}:
+            raise ValueError(
+                f"Roads {previous['id']} and {road_id} do not connect."
+            )
+        penalty = route_penalty(data, road_id)
+        if penalty is None:
+            raise ValueError(f"Road {road_id} is blocked by an incident.")
+        latest = get_road_traffic(data, road_id)
+        if latest is None:
+            factor = NO_DATA_FACTOR
+        else:
+            factor = TRAFFIC_FACTOR[latest["level"]]
+        total += road["distance"] * factor + penalty
+        previous = road
+    return round(total, 2)
 
 
 def best_route(data, start, end):
