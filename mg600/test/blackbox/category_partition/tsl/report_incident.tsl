@@ -1,0 +1,32 @@
+
+Test Case 1  		<error>
+   Incident ID :  already used
+
+
+Test Case 2  		<error>
+   Road :  unknown road
+
+
+Test Case 3  		<error>
+   Description :  too short
+
+
+Test Case 4  		<error>
+   Severity :  unknown severity
+
+
+Test Case 5  		(Key = 1.1.1.1.1.)
+   Incident ID      :  new
+   Stored incidents :  none
+   Road             :  existing
+   Description      :  normal
+   Severity         :  valid
+
+
+Test Case 6  		(Key = 1.2.1.1.1.)
+   Incident ID      :  new
+   Stored incidents :  some
+   Road             :  existing
+   Description      :  normal
+   Severity         :  valid
+

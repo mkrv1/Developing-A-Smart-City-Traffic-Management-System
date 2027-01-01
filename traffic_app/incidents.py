@@ -64,14 +64,23 @@ def validate_incident(data: dict, incident: dict) -> bool:
     return True
 
 
-def report_incident(data, incident_id, road_id, description, severity):
-    """Report an incident.                             Story #7, Sprint 1
+def report_incident(
+    data: dict, incident_id: str, road_id: str, description: str, severity: str
+) -> dict:
+    """Add a new active incident and return it.
 
-    Builds {"id", "road_id", "description", "severity", "active": True},
-    validates it with validate_incident, appends it to data["incidents"]
-    and returns it.
+    Raises ValueError if the incident fails validate_incident.
     """
-    raise NotImplementedError("report_incident")
+    incident = {
+        "id": incident_id,
+        "road_id": road_id,
+        "description": description,
+        "severity": severity,
+        "active": True,
+    }
+    validate_incident(data, incident)
+    data.setdefault("incidents", []).append(incident)
+    return incident
 
 
 def list_incidents(data):
