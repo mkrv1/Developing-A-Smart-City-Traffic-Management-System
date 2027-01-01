@@ -29,19 +29,23 @@ def _intersection_exists(data: dict, intersection_id: str) -> bool:
     )
 
 
-def add_road(data, road_id, name, start, end, distance):
-    """Add a road.                                     Story #1, Sprint 1
+def add_road(
+    data: dict, road_id: str, name: str, start: str, end: str, distance: float
+) -> dict:
+    """Add a road and return it.
 
-    Appends {"id", "name", "start", "end", "distance"} to data["roads"]
-    and returns it.
-    Errors (ValueError):
-        - road_id or name is empty
-        - distance is not a number (bool is not a number) or not in (0, 100]
-        - start equals end, or either intersection does not exist
-        - another road already has this id
-    Sprint 2 (#15): move these checks into validate_road and call it.
+    Raises ValueError if the road fails validate_road.
     """
-    raise NotImplementedError("add_road")
+    road = {
+        "id": road_id,
+        "name": name,
+        "start": start,
+        "end": end,
+        "distance": distance,
+    }
+    validate_road(data, road)
+    data.setdefault("roads", []).append(road)
+    return road
 
 
 def list_roads(data: dict) -> list:
