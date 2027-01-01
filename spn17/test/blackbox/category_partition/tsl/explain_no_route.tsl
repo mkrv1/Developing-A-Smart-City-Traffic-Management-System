@@ -1,0 +1,28 @@
+
+Test Case 1  		<error>
+   Places :  unknown start
+
+
+Test Case 2  		<error>
+   Places :  unknown end
+
+
+Test Case 3  		<error>
+   Places :  same place
+
+
+Test Case 4  		<single>
+   Roads :  not connected
+
+
+Test Case 5  		(Key = 1.1.1.)
+   Places    :  different known places
+   Roads     :  connected
+   Incidents :  a route is open
+
+
+Test Case 6  		(Key = 1.1.2.)
+   Places    :  different known places
+   Roads     :  connected
+   Incidents :  all routes blocked
+
