@@ -1,0 +1,19 @@
+
+Test Case 1  		<single>
+   Roads :  none
+
+
+Test Case 2  		(Key = 2.1.)
+   Roads                  :  some
+   Roads without a record :  no road
+
+
+Test Case 3  		(Key = 2.2.)
+   Roads                  :  some
+   Roads without a record :  some roads
+
+
+Test Case 4  		(Key = 2.3.)
+   Roads                  :  some
+   Roads without a record :  all roads
+

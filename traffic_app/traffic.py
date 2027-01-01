@@ -109,13 +109,13 @@ def congestion_summary(data):
     raise NotImplementedError("congestion_summary")
 
 
-def find_roads_without_traffic(data):
-    """Handle roads with no traffic update.            Story #18, Sprint 2
-
-    Output: sorted list of road IDs that have no traffic record.
-    Sample data: ["R6", "R7"].
-    """
-    raise NotImplementedError("find_roads_without_traffic")
+def find_roads_without_traffic(data: dict) -> list:
+    """Return the sorted IDs of roads that have no traffic record."""
+    result = []
+    for road in list_roads(data):
+        if get_road_traffic(data, road["id"]) is None:
+            result.append(road["id"])
+    return result
 
 
 def apply_incident_effects(data, road_id):

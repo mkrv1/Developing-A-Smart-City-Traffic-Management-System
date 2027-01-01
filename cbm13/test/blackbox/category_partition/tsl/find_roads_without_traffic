@@ -1,0 +1,8 @@
+# Category partition specification for traffic_app.traffic.find_roads_without_traffic
+Roads:
+    none.  [single]
+    some.
+Roads without a record:
+    no road.
+    some roads.
+    all roads.
