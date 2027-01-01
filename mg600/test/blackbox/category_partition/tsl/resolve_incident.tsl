@@ -1,0 +1,20 @@
+
+Test Case 1  		<error>
+   Incident :  unknown
+
+
+Test Case 2  		<error>
+   State :  already resolved
+
+
+Test Case 3  		(Key = 1.1.1.)
+   Incident         :  existing
+   State            :  active
+   Stored incidents :  only this one
+
+
+Test Case 4  		(Key = 1.1.2.)
+   Incident         :  existing
+   State            :  active
+   Stored incidents :  several
+
