@@ -1,0 +1,13 @@
+# Category partition specification for traffic_app.roads.add_intersection
+Intersection ID:
+    new.
+    already used.  [error]
+    blank.  [error]
+    ID not text.  [error]
+Name:
+    text.
+    empty.  [error]
+    name not text.  [error]
+Stored intersections:
+    none.
+    some.

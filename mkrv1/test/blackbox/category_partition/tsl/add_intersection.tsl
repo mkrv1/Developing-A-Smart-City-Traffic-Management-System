@@ -1,0 +1,32 @@
+
+Test Case 1  		<error>
+   Intersection ID :  already used
+
+
+Test Case 2  		<error>
+   Intersection ID :  blank
+
+
+Test Case 3  		<error>
+   Intersection ID :  ID not text
+
+
+Test Case 4  		<error>
+   Name :  empty
+
+
+Test Case 5  		<error>
+   Name :  name not text
+
+
+Test Case 6  		(Key = 1.1.1.)
+   Intersection ID      :  new
+   Name                 :  text
+   Stored intersections :  none
+
+
+Test Case 7  		(Key = 1.1.2.)
+   Intersection ID      :  new
+   Name                 :  text
+   Stored intersections :  some
+

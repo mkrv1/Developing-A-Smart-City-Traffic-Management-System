@@ -62,13 +62,20 @@ def find_road(data: dict, road_id: str) -> Optional[dict]:
     return None
 
 
-def add_intersection(data, intersection_id, name):
-    """Add an intersection.                            Story #13, Sprint 2
+def add_intersection(data: dict, intersection_id: str, name: str) -> dict:
+    """Add an intersection and return it.
 
-    Appends {"id", "name"} to data["intersections"] and returns it.
-    Errors (ValueError): id or name is empty; the id already exists.
+    Raises ValueError if the ID or name is empty, or the ID already exists.
     """
-    raise NotImplementedError("add_intersection")
+    if not _is_text(intersection_id):
+        raise ValueError("Intersection ID must be non-empty text.")
+    if not _is_text(name):
+        raise ValueError("Intersection name must be non-empty text.")
+    if _intersection_exists(data, intersection_id):
+        raise ValueError(f"Intersection {intersection_id} already exists.")
+    intersection = {"id": intersection_id, "name": name}
+    data.setdefault("intersections", []).append(intersection)
+    return intersection
 
 
 def connect_road(data, road_id, start, end):
