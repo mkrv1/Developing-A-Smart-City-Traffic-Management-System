@@ -1,25 +1,35 @@
 """Route suggestions (member D: spn17).
 
-STARTER FILE: the function bodies are yours to write.
-Rules come from docs/data-formats.md. On bad input, raise ValueError
-with a clear message. Never read or write files here.
-
-Useful:
-    from traffic_app.traffic import get_road_traffic        # member B
-    from traffic_app.incidents import route_penalty         # member C, Sprint 3
-    TRAFFIC_FACTOR = {"low": 1.0, "medium": 1.5, "high": 2.0}   # no data = 1.0
+All functions work on the shared ``data`` dict described in
+docs/data-formats.md and raise ValueError with a clear message on bad input.
 """
 
+from typing import Optional
 
-def build_road_map(data):
-    """Represent road connections for routing.        Story #22, Sprint 2
+from traffic_app.incidents import route_penalty
+from traffic_app.roads import find_road, list_roads
+from traffic_app.traffic import get_road_traffic
 
-    Output: {intersection_id: [(neighbour_id, road_id), ...], ...}
-        - every intersection is a key, even with no roads ([])
-        - roads work both ways: R1 I1-I2 adds (I2, R1) to I1 and (I1, R1) to I2
-        - skip a road whose start or end intersection does not exist
+TRAFFIC_FACTOR = {"low": 1.0, "medium": 1.5, "high": 2.0}
+NO_DATA_FACTOR = 1.0
+
+
+def build_road_map(data: dict) -> dict:
+    """Return {intersection_id: [(neighbour_id, road_id), ...], ...}.
+
+    Every intersection is a key and roads work both ways. A road whose start
+    or end intersection does not exist is skipped.
     """
-    raise NotImplementedError("build_road_map")
+    road_map = {}
+    for intersection in data.get("intersections", []):
+        road_map[intersection["id"]] = []
+    for road in list_roads(data):
+        start, end = road["start"], road["end"]
+        if start not in road_map or end not in road_map:
+            continue
+        road_map[start].append((end, road["id"]))
+        road_map[end].append((start, road["id"]))
+    return road_map
 
 
 def find_routes(data, start, end):
