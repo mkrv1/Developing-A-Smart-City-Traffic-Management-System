@@ -1,0 +1,16 @@
+# Category partition specification for traffic_app.incidents.report_incident
+Incident ID:
+    new.
+    already used.  [error]
+Stored incidents:
+    none.
+    some.
+Road:
+    existing.
+    unknown road.  [error]
+Description:
+    normal.
+    too short.  [error]
+Severity:
+    valid.
+    unknown severity.  [error]
