@@ -1,0 +1,18 @@
+# Category partition specification for traffic_app.roads.validate_road
+Record:
+    complete.
+    not a dict.  [error]
+    field missing.  [error]
+Road ID:
+    new.
+    already used.  [error]
+Distance:
+    normal.
+    maximum.
+    over maximum.  [error]
+    negative.  [error]
+    text.  [error]
+    True or False.  [error]
+Start:
+    known.
+    unknown.  [error]
