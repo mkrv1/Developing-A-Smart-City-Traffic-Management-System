@@ -1,0 +1,10 @@
+# Category partition specification for traffic_app.roads.find_road
+Road ID:
+    matches.
+    unknown.
+    blank.  [error]
+    not text.  [error]
+Number of roads:
+    none.  [single]
+    one.
+    many.
