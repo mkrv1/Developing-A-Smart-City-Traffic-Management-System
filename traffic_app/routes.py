@@ -108,13 +108,26 @@ def score_route(data: dict, road_ids: list) -> float:
     return round(total, 2)
 
 
-def best_route(data, start, end):
-    """Suggest the best route.                         Story #34, Sprint 3
+def _rank_routes(data: dict, start: str, end: str) -> list:
+    """Return all routes as {"roads", "score"}, best first."""
+    ranked = [
+        {"roads": route, "score": score_route(data, route)}
+        for route in find_routes(data, start, end)
+    ]
+    ranked.sort(key=lambda route: (route["score"], len(route["roads"])))
+    return ranked
 
-    Output: {"roads": [...], "score": n} for the lowest score; a tie goes to
-            the route with fewer roads. None if there is no route.
+
+def best_route(data: dict, start: str, end: str) -> Optional[dict]:
+    """Return {"roads", "score"} for the lowest score, or None if no route.
+
+    A tie goes to the route with fewer roads. Raises ValueError if start or
+    end is not an intersection, or they are the same.
     """
-    raise NotImplementedError("best_route")
+    ranked = _rank_routes(data, start, end)
+    if not ranked:
+        return None
+    return ranked[0]
 
 
 def alternative_route(data, start, end):

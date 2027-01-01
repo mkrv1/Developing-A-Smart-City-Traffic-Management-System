@@ -1,0 +1,12 @@
+# Category partition specification for traffic_app.routes.best_route
+Places:
+    different known places.
+    unknown place.  [error]
+    same place.  [error]
+Routes:
+    no route.  [single]
+    one route.  [single]
+    several routes.
+Scores:
+    different scores.
+    tie.
