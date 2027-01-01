@@ -1,0 +1,24 @@
+
+Test Case 1  		<error>
+   Working file :  damaged
+
+
+Test Case 2  		(Key = 1.1.)
+   Working file :  missing
+   Session      :  exit at once
+
+
+Test Case 3  		(Key = 1.2.)
+   Working file :  missing
+   Session      :  use an option first
+
+
+Test Case 4  		(Key = 2.1.)
+   Working file :  valid
+   Session      :  exit at once
+
+
+Test Case 5  		(Key = 2.2.)
+   Working file :  valid
+   Session      :  use an option first
+

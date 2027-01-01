@@ -1,0 +1,12 @@
+# Category partition specification for traffic_app.menu.show_menu
+Working file:
+    missing.
+    valid.
+    damaged.  [error]
+First choice:
+    exit.
+    a valid option.
+    not an option.  [error]
+Values:
+    accepted.
+    rejected.  [error]
