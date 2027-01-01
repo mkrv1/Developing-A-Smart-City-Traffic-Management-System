@@ -130,13 +130,16 @@ def best_route(data: dict, start: str, end: str) -> Optional[dict]:
     return ranked[0]
 
 
-def alternative_route(data, start, end):
-    """Suggest an alternative route.                   Story #35, Sprint 3
+def alternative_route(data: dict, start: str, end: str) -> Optional[dict]:
+    """Return the second-best route, or None if there are fewer than two.
 
-    Output: the second-best route in the same format as best_route, or None
-            if there are fewer than two routes.
+    Raises ValueError if start or end is not an intersection, or they are
+    the same.
     """
-    raise NotImplementedError("alternative_route")
+    ranked = _rank_routes(data, start, end)
+    if len(ranked) < 2:
+        return None
+    return ranked[1]
 
 
 def explain_no_route(data, start, end):
