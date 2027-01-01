@@ -82,13 +82,16 @@ def list_incidents(data):
     raise NotImplementedError("list_incidents")
 
 
-def resolve_incident(data, incident_id):
-    """Resolve an incident.                            Story #19, Sprint 2
+def resolve_incident(data: dict, incident_id: str) -> dict:
+    """Mark an incident as resolved and return it.
 
-    Sets "active" to False and returns the incident.
-    Errors (ValueError): the incident does not exist; it is already resolved.
+    Raises ValueError if the incident does not exist or is already resolved.
     """
-    raise NotImplementedError("resolve_incident")
+    incident = _find_incident(data, incident_id)
+    if not incident["active"]:
+        raise ValueError(f"Incident {incident_id} is already resolved.")
+    incident["active"] = False
+    return incident
 
 
 def list_active_incidents(data):

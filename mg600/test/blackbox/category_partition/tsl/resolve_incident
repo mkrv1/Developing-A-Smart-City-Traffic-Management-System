@@ -1,0 +1,10 @@
+# Category partition specification for traffic_app.incidents.resolve_incident
+Incident:
+    existing.
+    unknown.  [error]
+State:
+    active.
+    already resolved.  [error]
+Stored incidents:
+    only this one.
+    several.
