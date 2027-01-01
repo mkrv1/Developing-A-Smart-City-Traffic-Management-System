@@ -78,14 +78,24 @@ def add_intersection(data: dict, intersection_id: str, name: str) -> dict:
     return intersection
 
 
-def connect_road(data, road_id, start, end):
-    """Connect a road to two intersections.            Story #14, Sprint 2
+def connect_road(data: dict, road_id: str, start: str, end: str) -> dict:
+    """Connect an existing road to two different, existing intersections.
 
-    Sets the road's start and end and returns the road.
-    Errors (ValueError): the road does not exist; either intersection does
-    not exist; start equals end.
+    Returns the updated road. Raises ValueError if the road or either
+    intersection does not exist, or if start and end are the same.
     """
-    raise NotImplementedError("connect_road")
+    road = find_road(data, road_id)
+    if road is None:
+        raise ValueError(f"Road {road_id} does not exist.")
+    if not _intersection_exists(data, start):
+        raise ValueError(f"Intersection {start} does not exist.")
+    if not _intersection_exists(data, end):
+        raise ValueError(f"Intersection {end} does not exist.")
+    if start == end:
+        raise ValueError("A road must connect two different intersections.")
+    road["start"] = start
+    road["end"] = end
+    return road
 
 
 def validate_road(data, road):

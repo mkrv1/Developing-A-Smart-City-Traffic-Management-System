@@ -1,0 +1,30 @@
+
+Test Case 1  		<error>
+   Road :  unknown road
+
+
+Test Case 2  		<error>
+   Start :  unknown start
+
+
+Test Case 3  		<error>
+   End :  unknown end
+
+
+Test Case 4  		<error>
+   End :  same as start
+
+
+Test Case 5  		(Key = 1.1.1.1.)
+   Road           :  existing
+   Start          :  known
+   End            :  other place
+   Road direction :  new places
+
+
+Test Case 6  		(Key = 1.1.1.2.)
+   Road           :  existing
+   Start          :  known
+   End            :  other place
+   Road direction :  reversed
+
