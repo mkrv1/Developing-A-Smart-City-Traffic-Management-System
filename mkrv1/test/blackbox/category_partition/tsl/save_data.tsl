@@ -1,0 +1,36 @@
+
+Test Case 1  		<error>
+   Path :  blank
+
+
+Test Case 2  		<error>
+   Path :  not text
+
+
+Test Case 3  		<error>
+   Data :  not a dict
+
+
+Test Case 4  		<error>
+   Data :  list missing
+
+
+Test Case 5  		(Key = 1.1.)
+   Path :  file name only
+   Data :  sample city
+
+
+Test Case 6  		(Key = 1.2.)
+   Path :  file name only
+   Data :  empty city
+
+
+Test Case 7  		(Key = 2.1.)
+   Path :  with new folder
+   Data :  sample city
+
+
+Test Case 8  		(Key = 2.2.)
+   Path :  with new folder
+   Data :  empty city
+
