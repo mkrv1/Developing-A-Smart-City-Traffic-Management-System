@@ -36,6 +36,13 @@ A road can have many traffic records. Its **latest** record (largest `updated_at
 - Times: ISO text such as `2026-12-31T09:00:00`, read with `datetime.fromisoformat`.
 - Every function gets tests in its owner's folder: `<user_id>/test/blackbox/<technique>/` and `<user_id>/test/whitebox/<technique>/`.
 
+## Details fixed while implementing
+
+- Times must not include a time zone. Mixed times cannot be compared.
+- If two traffic records for a road have the same time, the one recorded last is the latest.
+- `score_route` raises `ValueError` for a blocked road. `find_routes` never returns one.
+- `find_routes` lists routes with fewer roads first.
+
 ## Sample data (`data/sample_data.json`)
 
 5 intersections, 7 roads, 6 traffic records and 4 incidents, chosen so tests have something to find:

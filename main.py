@@ -3,12 +3,12 @@
 from traffic_app import menu
 
 
-def main():
+def main() -> None:
     """Run the application."""
     try:
         menu.show_menu()
-    except NotImplementedError as error:
-        print(f"Not implemented yet: {error}")
+    except ValueError as error:
+        print(f"Could not start: {error}")
 
 
 if __name__ == "__main__":
