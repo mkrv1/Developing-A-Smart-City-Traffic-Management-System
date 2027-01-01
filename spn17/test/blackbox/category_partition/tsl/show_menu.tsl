@@ -1,0 +1,36 @@
+
+Test Case 1  		<error>
+   Working file :  damaged
+
+
+Test Case 2  		<error>
+   First choice :  not an option
+
+
+Test Case 3  		<error>
+   Values :  rejected
+
+
+Test Case 4  		(Key = 1.1.1.)
+   Working file :  missing
+   First choice :  exit
+   Values       :  accepted
+
+
+Test Case 5  		(Key = 1.2.1.)
+   Working file :  missing
+   First choice :  a valid option
+   Values       :  accepted
+
+
+Test Case 6  		(Key = 2.1.1.)
+   Working file :  valid
+   First choice :  exit
+   Values       :  accepted
+
+
+Test Case 7  		(Key = 2.2.1.)
+   Working file :  valid
+   First choice :  a valid option
+   Values       :  accepted
+

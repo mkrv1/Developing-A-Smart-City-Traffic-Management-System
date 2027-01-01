@@ -123,15 +123,24 @@ def run_choice(data: dict, choice: int) -> str:
         return f"{OPTIONS[choice]} is not available yet."
 
 
-def show_menu():
-    """Create the text menu.                           Story #10, Sprint 1
+def show_menu() -> None:
+    """Show the menu until the operator exits, saving after every option.
 
-    1. Load data with storage.load_data (DATA_PATH, or SAMPLE_PATH if
-       DATA_PATH does not exist yet).
-    2. Loop: print OPTIONS, read a choice with input() and read_choice,
-       run it with run_choice, print the message, save with
-       storage.save_data(DATA_PATH, data).
-    3. On ValueError, print the message and show the menu again.
-    4. Stop after option 5.
+    Starts from the working copy, or from the sample data on the first run.
+    A ValueError is printed and the menu is shown again.
     """
-    raise NotImplementedError("show_menu")
+    if os.path.exists(DATA_PATH):
+        data = storage.load_data(DATA_PATH)
+    else:
+        data = storage.load_data(SAMPLE_PATH)
+    choice = None
+    while choice != 5:
+        print("\nSmart City Traffic Management System")
+        for number, label in OPTIONS.items():
+            print(f"{number}. {label}")
+        try:
+            choice = read_choice(input("Choose an option: "))
+            print(run_choice(data, choice))
+            storage.save_data(DATA_PATH, data)
+        except ValueError as error:
+            print(f"Error: {error}")
