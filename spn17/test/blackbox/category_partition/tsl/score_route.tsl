@@ -1,0 +1,128 @@
+
+Test Case 1  		<error>
+   Route :  several not joined
+
+
+Test Case 2  		<error>
+   Route :  empty
+
+
+Test Case 3  		<error>
+   Road :  unknown
+
+
+Test Case 4  		<error>
+   Road :  blocked
+
+
+Test Case 5  		(Key = 1.1.1.1.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  no data
+   Penalty :  no penalty
+
+
+Test Case 6  		(Key = 1.1.1.2.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  no data
+   Penalty :  a penalty
+
+
+Test Case 7  		(Key = 1.1.2.1.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  low
+   Penalty :  no penalty
+
+
+Test Case 8  		(Key = 1.1.2.2.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  low
+   Penalty :  a penalty
+
+
+Test Case 9  		(Key = 1.1.3.1.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  medium
+   Penalty :  no penalty
+
+
+Test Case 10 		(Key = 1.1.3.2.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  medium
+   Penalty :  a penalty
+
+
+Test Case 11 		(Key = 1.1.4.1.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  high
+   Penalty :  no penalty
+
+
+Test Case 12 		(Key = 1.1.4.2.)
+   Route   :  one road
+   Road    :  open
+   Traffic :  high
+   Penalty :  a penalty
+
+
+Test Case 13 		(Key = 2.1.1.1.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  no data
+   Penalty :  no penalty
+
+
+Test Case 14 		(Key = 2.1.1.2.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  no data
+   Penalty :  a penalty
+
+
+Test Case 15 		(Key = 2.1.2.1.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  low
+   Penalty :  no penalty
+
+
+Test Case 16 		(Key = 2.1.2.2.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  low
+   Penalty :  a penalty
+
+
+Test Case 17 		(Key = 2.1.3.1.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  medium
+   Penalty :  no penalty
+
+
+Test Case 18 		(Key = 2.1.3.2.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  medium
+   Penalty :  a penalty
+
+
+Test Case 19 		(Key = 2.1.4.1.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  high
+   Penalty :  no penalty
+
+
+Test Case 20 		(Key = 2.1.4.2.)
+   Route   :  several joined
+   Road    :  open
+   Traffic :  high
+   Penalty :  a penalty
+

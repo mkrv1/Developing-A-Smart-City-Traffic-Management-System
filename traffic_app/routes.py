@@ -1,49 +1,111 @@
 """Route suggestions (member D: spn17).
 
-STARTER FILE: the function bodies are yours to write.
-Rules come from docs/data-formats.md. On bad input, raise ValueError
-with a clear message. Never read or write files here.
-
-Useful:
-    from traffic_app.traffic import get_road_traffic        # member B
-    from traffic_app.incidents import route_penalty         # member C, Sprint 3
-    TRAFFIC_FACTOR = {"low": 1.0, "medium": 1.5, "high": 2.0}   # no data = 1.0
+All functions work on the shared ``data`` dict described in
+docs/data-formats.md and raise ValueError with a clear message on bad input.
 """
 
+from typing import Optional
 
-def build_road_map(data):
-    """Represent road connections for routing.        Story #22, Sprint 2
+from traffic_app.incidents import route_penalty
+from traffic_app.roads import find_road, list_roads
+from traffic_app.traffic import get_road_traffic
 
-    Output: {intersection_id: [(neighbour_id, road_id), ...], ...}
-        - every intersection is a key, even with no roads ([])
-        - roads work both ways: R1 I1-I2 adds (I2, R1) to I1 and (I1, R1) to I2
-        - skip a road whose start or end intersection does not exist
+TRAFFIC_FACTOR = {"low": 1.0, "medium": 1.5, "high": 2.0}
+NO_DATA_FACTOR = 1.0
+
+
+def build_road_map(data: dict) -> dict:
+    """Return {intersection_id: [(neighbour_id, road_id), ...], ...}.
+
+    Every intersection is a key and roads work both ways. A road whose start
+    or end intersection does not exist is skipped.
     """
-    raise NotImplementedError("build_road_map")
+    road_map = {}
+    for intersection in data.get("intersections", []):
+        road_map[intersection["id"]] = []
+    for road in list_roads(data):
+        start, end = road["start"], road["end"]
+        if start not in road_map or end not in road_map:
+            continue
+        road_map[start].append((end, road["id"]))
+        road_map[end].append((start, road["id"]))
+    return road_map
 
 
-def find_routes(data, start, end):
-    """Find possible routes.                           Story #23, Sprint 2
+def _walk(
+    road_map: dict, end: str, visited: list, roads: list, routes: list
+) -> None:
+    """Depth-first search: add every route that reaches end to routes."""
+    current = visited[-1]
+    if current == end:
+        routes.append(roads)
+        return
+    for neighbour, road_id in road_map[current]:
+        if neighbour not in visited:
+            _walk(
+                road_map, end, visited + [neighbour], roads + [road_id], routes
+            )
 
-    Output: list of routes, each a list of road IDs from start to end,
-            never visiting an intersection twice. [] if none.
-    Errors (ValueError): start or end is not an intersection; start == end.
-    Sample data, I1 -> I3: ["R3"], ["R1", "R2"], ["R1", "R5", "R4"], ...
-    Sprint 3: also skip roads where route_penalty returns None (blocked).
+
+def find_routes(data: dict, start: str, end: str) -> list:
+    """Return every route from start to end as a list of road IDs.
+
+    A route never visits an intersection twice and never uses a road blocked
+    by an incident. Routes with fewer roads come first. Returns [] if there
+    are none. Raises ValueError if start or end is not an intersection, or
+    they are the same.
     """
-    raise NotImplementedError("find_routes")
+    road_map = build_road_map(data)
+    if start not in road_map:
+        raise ValueError(f"Unknown intersection: {start}.")
+    if end not in road_map:
+        raise ValueError(f"Unknown intersection: {end}.")
+    if start == end:
+        raise ValueError("Start and end are the same.")
+    open_map = {}
+    for place, links in road_map.items():
+        open_map[place] = [
+            link for link in links if route_penalty(data, link[1]) is not None
+        ]
+    routes = []
+    _walk(open_map, end, [start], [], routes)
+    return sorted(routes, key=lambda route: (len(route), route))
 
 
-def score_route(data, road_ids):
-    """Score a route using distance and traffic.       Story #24, Sprint 2
+def score_route(data: dict, road_ids: list) -> float:
+    """Return a route's score in weighted km. Lower is better.
 
-    score = sum of distance * TRAFFIC_FACTOR[latest level] for each road
-            (no traffic data = factor 1.0), rounded to 2 decimals.
-    Sprint 3: add route_penalty for each road.
-    Errors (ValueError): road_ids is empty; a road does not exist;
-                         consecutive roads do not share an intersection.
+    Each road adds distance * traffic factor + incident penalty. The total is
+    rounded to 2 decimals. Raises ValueError if road_ids is empty, a road does
+    not exist or is blocked by an incident, or two consecutive roads do not
+    share an intersection.
     """
-    raise NotImplementedError("score_route")
+    if not road_ids:
+        raise ValueError("A route needs at least one road.")
+    total = 0.0
+    previous = None
+    for road_id in road_ids:
+        road = find_road(data, road_id)
+        if road is None:
+            raise ValueError(f"Road {road_id} does not exist.")
+        if previous is not None and not {
+            previous["start"],
+            previous["end"],
+        } & {road["start"], road["end"]}:
+            raise ValueError(
+                f"Roads {previous['id']} and {road_id} do not connect."
+            )
+        penalty = route_penalty(data, road_id)
+        if penalty is None:
+            raise ValueError(f"Road {road_id} is blocked by an incident.")
+        latest = get_road_traffic(data, road_id)
+        if latest is None:
+            factor = NO_DATA_FACTOR
+        else:
+            factor = TRAFFIC_FACTOR[latest["level"]]
+        total += road["distance"] * factor + penalty
+        previous = road
+    return round(total, 2)
 
 
 def best_route(data, start, end):

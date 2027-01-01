@@ -1,0 +1,26 @@
+
+Test Case 1  		<single>
+   Intersections :  none
+
+
+Test Case 2  		<single>
+   Road ends :  one unknown
+
+
+Test Case 3  		(Key = 2.1.0.)
+   Intersections :  some
+   Roads         :  no roads
+   Road ends     :  <n/a>
+
+
+Test Case 4  		(Key = 2.2.1.)
+   Intersections :  some
+   Roads         :  one road
+   Road ends     :  both known
+
+
+Test Case 5  		(Key = 2.3.1.)
+   Intersections :  some
+   Roads         :  two between the same places
+   Road ends     :  both known
+

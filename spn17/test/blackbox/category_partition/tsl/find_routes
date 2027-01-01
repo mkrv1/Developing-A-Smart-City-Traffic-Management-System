@@ -1,0 +1,15 @@
+# Category partition specification for traffic_app.routes.find_routes
+Start:
+    known.
+    unknown start.  [error]
+End:
+    other place.
+    unknown end.  [error]
+    same as start.  [error]
+Routes:
+    no route.
+    one route.
+    several routes.
+Blocked road:
+    nothing blocked.
+    one road blocked.

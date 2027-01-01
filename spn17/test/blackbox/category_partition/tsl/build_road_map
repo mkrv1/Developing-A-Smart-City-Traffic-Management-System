@@ -1,0 +1,11 @@
+# Category partition specification for traffic_app.routes.build_road_map
+Intersections:
+    none.  [single]
+    some.
+Roads:
+    no roads.
+    one road.  [property HasRoads]
+    two between the same places.  [property HasRoads]
+Road ends:
+    both known.  [if HasRoads]
+    one unknown.  [single]
