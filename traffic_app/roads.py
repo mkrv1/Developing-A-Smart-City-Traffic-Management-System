@@ -138,12 +138,49 @@ def delete_road(data, road_id):
     raise NotImplementedError("delete_road")
 
 
-def filter_roads(data, intersection_id=None, min_distance=None, max_distance=None):
-    """Filter roads by intersection or distance.       Story #27, Sprint 3
+def filter_roads(
+    data: dict,
+    intersection_id: Optional[str] = None,
+    min_distance: Optional[float] = None,
+    max_distance: Optional[float] = None,
+) -> list:
+    """Filter roads by intersection and/or distance range, sorted by ID.
 
-    No filters: all roads. intersection_id matches a road's start or end.
-    Output sorted by id.
-    Errors (ValueError): unknown intersection; a distance that is not a
-    number or is negative; min_distance > max_distance.
+    With no filters, returns all roads. intersection_id matches a road's
+    start or end. Raises ValueError for an unknown intersection, a distance
+    that is not a number or is negative, or min_distance > max_distance.
     """
-    raise NotImplementedError("filter_roads")
+    for label, value in (
+        ("Minimum distance", min_distance),
+        ("Maximum distance", max_distance),
+    ):
+        if value is not None:
+            if not _is_number(value):
+                raise ValueError(f"{label} must be a number.")
+            if value < 0:
+                raise ValueError(f"{label} cannot be negative.")
+    if (
+        min_distance is not None
+        and max_distance is not None
+        and min_distance > max_distance
+    ):
+        raise ValueError(
+            "Minimum distance cannot be greater than maximum distance."
+        )
+    if intersection_id is not None and not _intersection_exists(
+        data, intersection_id
+    ):
+        raise ValueError(f"Intersection {intersection_id} does not exist.")
+    result = []
+    for road in list_roads(data):
+        if intersection_id is not None and intersection_id not in (
+            road["start"],
+            road["end"],
+        ):
+            continue
+        if min_distance is not None and road["distance"] < min_distance:
+            continue
+        if max_distance is not None and road["distance"] > max_distance:
+            continue
+        result.append(road)
+    return result
