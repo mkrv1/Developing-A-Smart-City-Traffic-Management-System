@@ -32,16 +32,44 @@ def build_road_map(data: dict) -> dict:
     return road_map
 
 
-def find_routes(data, start, end):
-    """Find possible routes.                           Story #23, Sprint 2
+def _walk(
+    road_map: dict, end: str, visited: list, roads: list, routes: list
+) -> None:
+    """Depth-first search: add every route that reaches end to routes."""
+    current = visited[-1]
+    if current == end:
+        routes.append(roads)
+        return
+    for neighbour, road_id in road_map[current]:
+        if neighbour not in visited:
+            _walk(
+                road_map, end, visited + [neighbour], roads + [road_id], routes
+            )
 
-    Output: list of routes, each a list of road IDs from start to end,
-            never visiting an intersection twice. [] if none.
-    Errors (ValueError): start or end is not an intersection; start == end.
-    Sample data, I1 -> I3: ["R3"], ["R1", "R2"], ["R1", "R5", "R4"], ...
-    Sprint 3: also skip roads where route_penalty returns None (blocked).
+
+def find_routes(data: dict, start: str, end: str) -> list:
+    """Return every route from start to end as a list of road IDs.
+
+    A route never visits an intersection twice and never uses a road blocked
+    by an incident. Routes with fewer roads come first. Returns [] if there
+    are none. Raises ValueError if start or end is not an intersection, or
+    they are the same.
     """
-    raise NotImplementedError("find_routes")
+    road_map = build_road_map(data)
+    if start not in road_map:
+        raise ValueError(f"Unknown intersection: {start}.")
+    if end not in road_map:
+        raise ValueError(f"Unknown intersection: {end}.")
+    if start == end:
+        raise ValueError("Start and end are the same.")
+    open_map = {}
+    for place, links in road_map.items():
+        open_map[place] = [
+            link for link in links if route_penalty(data, link[1]) is not None
+        ]
+    routes = []
+    _walk(open_map, end, [start], [], routes)
+    return sorted(routes, key=lambda route: (len(route), route))
 
 
 def score_route(data, road_ids):

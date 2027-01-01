@@ -1,0 +1,54 @@
+
+Test Case 1  		<error>
+   Start :  unknown start
+
+
+Test Case 2  		<error>
+   End :  unknown end
+
+
+Test Case 3  		<error>
+   End :  same as start
+
+
+Test Case 4  		(Key = 1.1.1.1.)
+   Start        :  known
+   End          :  other place
+   Routes       :  no route
+   Blocked road :  nothing blocked
+
+
+Test Case 5  		(Key = 1.1.1.2.)
+   Start        :  known
+   End          :  other place
+   Routes       :  no route
+   Blocked road :  one road blocked
+
+
+Test Case 6  		(Key = 1.1.2.1.)
+   Start        :  known
+   End          :  other place
+   Routes       :  one route
+   Blocked road :  nothing blocked
+
+
+Test Case 7  		(Key = 1.1.2.2.)
+   Start        :  known
+   End          :  other place
+   Routes       :  one route
+   Blocked road :  one road blocked
+
+
+Test Case 8  		(Key = 1.1.3.1.)
+   Start        :  known
+   End          :  other place
+   Routes       :  several routes
+   Blocked road :  nothing blocked
+
+
+Test Case 9  		(Key = 1.1.3.2.)
+   Start        :  known
+   End          :  other place
+   Routes       :  several routes
+   Blocked road :  one road blocked
+
