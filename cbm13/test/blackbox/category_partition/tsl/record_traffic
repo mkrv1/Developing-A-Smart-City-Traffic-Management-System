@@ -1,0 +1,16 @@
+# Category partition specification for traffic_app.traffic.record_traffic
+Road:
+    existing.
+    unknown.  [error]
+    blank.  [error]
+Earlier records:
+    none.
+    some.
+Level:
+    valid.
+    invalid.  [error]
+Time:
+    ISO text.
+    not ISO.  [error]
+    not text.  [error]
+    with time zone.  [error]

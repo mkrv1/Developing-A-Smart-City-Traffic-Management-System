@@ -54,18 +54,20 @@ def validate_level(level: str) -> str:
     return cleaned
 
 
-def record_traffic(data, road_id, level, updated_at):
-    """Record a traffic update.                        Story #4, Sprint 1
+def record_traffic(
+    data: dict, road_id: str, level: str, updated_at: str
+) -> dict:
+    """Add a traffic record for a road and return it.
 
-    Appends {"road_id", "level", "updated_at"} to data["traffic"] and
-    returns it. Store the level as returned by validate_level.
-    Errors (ValueError):
-        - the road does not exist (use find_road)
-        - the level is invalid (use validate_level)
-        - updated_at is not valid ISO text (datetime.fromisoformat fails)
-    Example: record_traffic(data, "R2", "High", "2026-12-31T10:00:00")
+    Raises ValueError if the road does not exist, or the level or time is
+    invalid.
     """
-    raise NotImplementedError("record_traffic")
+    _require_road(data, road_id)
+    level = validate_level(level)
+    _parse_time(updated_at)
+    record = {"road_id": road_id, "level": level, "updated_at": updated_at}
+    data.setdefault("traffic", []).append(record)
+    return record
 
 
 def get_road_traffic(data, road_id):
