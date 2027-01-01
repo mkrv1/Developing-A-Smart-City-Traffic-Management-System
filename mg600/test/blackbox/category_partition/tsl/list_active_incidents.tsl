@@ -1,0 +1,19 @@
+
+Test Case 1  		<single>
+   Incidents :  none
+
+
+Test Case 2  		(Key = 2.1.)
+   Incidents :  some
+   Active    :  no active
+
+
+Test Case 3  		(Key = 2.2.)
+   Incidents :  some
+   Active    :  some active
+
+
+Test Case 4  		(Key = 2.3.)
+   Incidents :  some
+   Active    :  all active
+
