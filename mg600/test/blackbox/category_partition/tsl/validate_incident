@@ -1,0 +1,25 @@
+# Category partition specification for traffic_app.incidents.validate_incident
+Record:
+    complete.
+    not a dict.  [error]
+    field missing.  [error]
+Incident ID:
+    new.
+    already used.  [error]
+    blank.  [error]
+Road:
+    existing.
+    unknown road.  [error]
+Description:
+    normal.
+    too short.  [error]
+    too long.  [error]
+    not text.  [error]
+Severity:
+    low.
+    medium.
+    high.
+    unknown severity.  [error]
+Active:
+    True or False.
+    another value.  [error]

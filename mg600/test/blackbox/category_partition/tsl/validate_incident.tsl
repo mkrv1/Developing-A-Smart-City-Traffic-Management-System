@@ -1,0 +1,67 @@
+
+Test Case 1  		<error>
+   Record :  not a dict
+
+
+Test Case 2  		<error>
+   Record :  field missing
+
+
+Test Case 3  		<error>
+   Incident ID :  already used
+
+
+Test Case 4  		<error>
+   Incident ID :  blank
+
+
+Test Case 5  		<error>
+   Road :  unknown road
+
+
+Test Case 6  		<error>
+   Description :  too short
+
+
+Test Case 7  		<error>
+   Description :  too long
+
+
+Test Case 8  		<error>
+   Description :  not text
+
+
+Test Case 9  		<error>
+   Severity :  unknown severity
+
+
+Test Case 10 		<error>
+   Active :  another value
+
+
+Test Case 11 		(Key = 1.1.1.1.1.1.)
+   Record      :  complete
+   Incident ID :  new
+   Road        :  existing
+   Description :  normal
+   Severity    :  low
+   Active      :  True or False
+
+
+Test Case 12 		(Key = 1.1.1.1.2.1.)
+   Record      :  complete
+   Incident ID :  new
+   Road        :  existing
+   Description :  normal
+   Severity    :  medium
+   Active      :  True or False
+
+
+Test Case 13 		(Key = 1.1.1.1.3.1.)
+   Record      :  complete
+   Incident ID :  new
+   Road        :  existing
+   Description :  normal
+   Severity    :  high
+   Active      :  True or False
+
