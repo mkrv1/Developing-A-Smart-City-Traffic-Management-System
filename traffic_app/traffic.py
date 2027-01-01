@@ -95,18 +95,29 @@ def update_traffic(data, road_id, level, updated_at):
     raise NotImplementedError("update_traffic")
 
 
-def congestion_summary(data):
-    """Show a congestion summary.                      Story #17, Sprint 2
+def congestion_summary(data: dict) -> dict:
+    """Count roads by latest traffic level and give an overall status.
 
-    Uses each road's latest level. Output:
-        {"low": n, "medium": n, "high": n, "no_data": n, "status": s}
-    status:
-        - "no roads"  if there are no roads
-        - "heavy"     if at least half of all roads are high
-        - "moderate"  if any road is high
-        - "light"     otherwise
+    Status is "no roads", "heavy" (at least half of all roads are high),
+    "moderate" (any road is high) or "light".
     """
-    raise NotImplementedError("congestion_summary")
+    summary = {"low": 0, "medium": 0, "high": 0, "no_data": 0}
+    roads = list_roads(data)
+    for road in roads:
+        latest = get_road_traffic(data, road["id"])
+        if latest is None:
+            summary["no_data"] += 1
+        else:
+            summary[latest["level"]] += 1
+    if not roads:
+        summary["status"] = "no roads"
+    elif summary["high"] * 2 >= len(roads):
+        summary["status"] = "heavy"
+    elif summary["high"] > 0:
+        summary["status"] = "moderate"
+    else:
+        summary["status"] = "light"
+    return summary
 
 
 def find_roads_without_traffic(data):

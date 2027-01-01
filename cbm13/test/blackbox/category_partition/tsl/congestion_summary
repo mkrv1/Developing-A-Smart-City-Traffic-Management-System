@@ -1,0 +1,11 @@
+# Category partition specification for traffic_app.traffic.congestion_summary
+Roads:
+    none.  [single]
+    some.
+High roads:
+    no high.
+    under half high.
+    half or more high.
+Roads without data:
+    all have data.
+    some have no data.
