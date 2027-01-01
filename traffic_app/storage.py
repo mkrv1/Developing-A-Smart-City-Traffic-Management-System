@@ -11,17 +11,17 @@ import os
 LIST_KEYS = ("intersections", "roads", "traffic", "incidents")
 
 
-def empty_data():
+def empty_data() -> dict:
     """Return a new, empty data structure with all four lists."""
     return {key: [] for key in LIST_KEYS}
 
 
-def _check_path(path):
+def _check_path(path: str) -> None:
     if not isinstance(path, str) or not path.strip():
         raise ValueError("A file path is required.")
 
 
-def load_data(path):
+def load_data(path: str) -> dict:
     """Load all records from a JSON file.
 
     Returns the empty structure if the file does not exist yet.
@@ -46,7 +46,7 @@ def load_data(path):
     return data
 
 
-def save_data(path, data):
+def save_data(path: str, data: dict) -> None:
     """Save all records to a JSON file, creating its folder if needed.
 
     Raises ValueError if ``data`` is not a dict or is missing one of the
