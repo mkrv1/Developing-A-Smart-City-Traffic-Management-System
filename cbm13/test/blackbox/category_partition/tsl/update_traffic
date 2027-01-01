@@ -1,0 +1,13 @@
+# Category partition specification for traffic_app.traffic.update_traffic
+Road:
+    with a record.
+    without a record.  [error]
+    unknown.  [error]
+Level:
+    valid.
+    invalid level.  [error]
+Time:
+    newer.
+    same as latest.
+    older.  [error]
+    not ISO.  [error]

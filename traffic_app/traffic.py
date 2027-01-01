@@ -81,18 +81,26 @@ def get_road_traffic(data, road_id):
     raise NotImplementedError("get_road_traffic")
 
 
-def update_traffic(data, road_id, level, updated_at):
-    """Update a road's traffic.                        Story #16, Sprint 2
+def update_traffic(
+    data: dict, road_id: str, level: str, updated_at: str
+) -> dict:
+    """Replace the level and time of a road's latest record and return it.
 
-    Replaces the road's latest record with the new level and time, and
-    returns the updated record.
-    Errors (ValueError):
-        - the road does not exist
-        - the road has no record yet (message: use record_traffic first)
-        - the level or time is invalid
-        - updated_at is older than the current latest record
+    Raises ValueError if the road does not exist or has no record yet, the
+    level or time is invalid, or the time is older than the latest record.
+    A failed update changes nothing.
     """
-    raise NotImplementedError("update_traffic")
+    latest = get_road_traffic(data, road_id)
+    if latest is None:
+        raise ValueError(
+            f"Road {road_id} has no traffic record. Use record_traffic first."
+        )
+    level = validate_level(level)
+    if _parse_time(updated_at) < _parse_time(latest["updated_at"]):
+        raise ValueError("The new time is older than the latest record.")
+    latest["level"] = level
+    latest["updated_at"] = updated_at
+    return latest
 
 
 def congestion_summary(data):
