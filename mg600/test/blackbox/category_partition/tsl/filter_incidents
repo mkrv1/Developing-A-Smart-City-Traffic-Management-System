@@ -1,0 +1,9 @@
+# Category partition specification for traffic_app.incidents.filter_incidents
+Road:
+    any road.
+    with incidents.
+    without incidents.
+Severity:
+    any severity.
+    matching.
+    invalid.  [error]
