@@ -1,13 +1,32 @@
 """Roads and intersections (member A: mkrv1).
 
-STARTER FILE: the function bodies are filled in story by story.
-Rules come from docs/data-formats.md. On bad input, raise ValueError
-with a clear message. Never read or write files here.
-
-Useful:
-    MAX_DISTANCE_KM = 100
-    ROAD_FIELDS = ("id", "name", "start", "end", "distance")
+All functions work on the shared ``data`` dict described in
+docs/data-formats.md and raise ValueError with a clear message on bad input.
 """
+
+from typing import Optional
+
+MAX_DISTANCE_KM = 100
+
+ROAD_FIELDS = ("id", "name", "start", "end", "distance")
+UPDATABLE_FIELDS = ("name", "start", "end", "distance")
+
+
+def _is_text(value: object) -> bool:
+    """Return True if value is a non-empty string."""
+    return isinstance(value, str) and value.strip() != ""
+
+
+def _is_number(value: object) -> bool:
+    """Return True if value is an int or float (bool is not a number here)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _intersection_exists(data: dict, intersection_id: str) -> bool:
+    """Return True if an intersection with this ID is in data."""
+    return any(
+        item["id"] == intersection_id for item in data.get("intersections", [])
+    )
 
 
 def add_road(data, road_id, name, start, end, distance):
@@ -33,14 +52,17 @@ def list_roads(data):
     raise NotImplementedError("list_roads")
 
 
-def find_road(data, road_id):
-    """Find a road by ID.                              Story #3, Sprint 1
+def find_road(data: dict, road_id: str) -> Optional[dict]:
+    """Return the road with this ID, or None if there is no such road.
 
-    Output: the road with this id, or None if there is none.
-    Errors (ValueError): road_id is not non-empty text.
-    B, C and D all use this: merge it first.
+    Raises ValueError if road_id is not non-empty text.
     """
-    raise NotImplementedError("find_road")
+    if not _is_text(road_id):
+        raise ValueError("Road ID must be non-empty text.")
+    for road in data.get("roads", []):
+        if road["id"] == road_id:
+            return road
+    return None
 
 
 def add_intersection(data, intersection_id, name):
