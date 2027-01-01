@@ -148,12 +148,21 @@ def incident_priority(data, incident_id):
     raise NotImplementedError("incident_priority")
 
 
-def incident_summary(data):
-    """Produce an incident summary.                    Story #33, Sprint 3
-
-    Output:
-        {"total": n, "active": n, "resolved": n,
-         "active_by_severity": {"low": n, "medium": n, "high": n},
-         "roads_affected": sorted list of road IDs with an active incident}
-    """
-    raise NotImplementedError("incident_summary")
+def incident_summary(data: dict) -> dict:
+    """Return incident totals, active counts by severity and affected roads."""
+    by_severity = {"low": 0, "medium": 0, "high": 0}
+    roads_affected = set()
+    active = 0
+    incidents = list_incidents(data)
+    for incident in incidents:
+        if incident["active"]:
+            active += 1
+            by_severity[incident["severity"]] += 1
+            roads_affected.add(incident["road_id"])
+    return {
+        "total": len(incidents),
+        "active": active,
+        "resolved": len(incidents) - active,
+        "active_by_severity": by_severity,
+        "roads_affected": sorted(roads_affected),
+    }
