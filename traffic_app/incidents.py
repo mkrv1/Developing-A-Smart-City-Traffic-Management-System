@@ -135,17 +135,34 @@ def route_penalty(data, road_id):
     raise NotImplementedError("route_penalty")
 
 
-def incident_priority(data, incident_id):
-    """Calculate an incident's priority.               Story #32, Sprint 3
+def incident_priority(data: dict, incident_id: str) -> str:
+    """Return "none", "low", "medium", "high" or "critical" for an incident.
 
-    Resolved incident -> "none". Otherwise:
-        score = severity weight (low 1, medium 2, high 3)
-              + 1 if the road's latest traffic level is "high"
-              + 1 if another ACTIVE incident is on the same road
-    score 1 -> "low", 2 -> "medium", 3 -> "high", 4 or 5 -> "critical"
-    Errors (ValueError): the incident does not exist.
+    A resolved incident is "none". Otherwise the severity weight goes up by 1
+    if the road's latest traffic is high, and by 1 if another active incident
+    is on the same road. Raises ValueError if the incident does not exist.
     """
-    raise NotImplementedError("incident_priority")
+    incident = _find_incident(data, incident_id)
+    if not incident["active"]:
+        return "none"
+    score = SEVERITY_WEIGHTS[incident["severity"]]
+    latest = get_road_traffic(data, incident["road_id"])
+    if latest is not None and latest["level"] == "high":
+        score += 1
+    same_road = [
+        other
+        for other in list_active_incidents(data)
+        if other["road_id"] == incident["road_id"]
+    ]
+    if len(same_road) > 1:
+        score += 1
+    if score == 1:
+        return "low"
+    if score == 2:
+        return "medium"
+    if score == 3:
+        return "high"
+    return "critical"
 
 
 def incident_summary(data):

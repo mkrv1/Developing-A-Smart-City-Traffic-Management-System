@@ -1,0 +1,92 @@
+
+Test Case 1  		<single>
+   Incident :  resolved
+
+
+Test Case 2  		<error>
+   Incident :  unknown
+
+
+Test Case 3  		(Key = 1.1.1.1.)
+   Incident              :  active
+   Severity              :  low
+   Latest traffic        :  not high
+   Other active incident :  alone
+
+
+Test Case 4  		(Key = 1.1.1.2.)
+   Incident              :  active
+   Severity              :  low
+   Latest traffic        :  not high
+   Other active incident :  another
+
+
+Test Case 5  		(Key = 1.1.2.1.)
+   Incident              :  active
+   Severity              :  low
+   Latest traffic        :  high traffic
+   Other active incident :  alone
+
+
+Test Case 6  		(Key = 1.1.2.2.)
+   Incident              :  active
+   Severity              :  low
+   Latest traffic        :  high traffic
+   Other active incident :  another
+
+
+Test Case 7  		(Key = 1.2.1.1.)
+   Incident              :  active
+   Severity              :  medium
+   Latest traffic        :  not high
+   Other active incident :  alone
+
+
+Test Case 8  		(Key = 1.2.1.2.)
+   Incident              :  active
+   Severity              :  medium
+   Latest traffic        :  not high
+   Other active incident :  another
+
+
+Test Case 9  		(Key = 1.2.2.1.)
+   Incident              :  active
+   Severity              :  medium
+   Latest traffic        :  high traffic
+   Other active incident :  alone
+
+
+Test Case 10 		(Key = 1.2.2.2.)
+   Incident              :  active
+   Severity              :  medium
+   Latest traffic        :  high traffic
+   Other active incident :  another
+
+
+Test Case 11 		(Key = 1.3.1.1.)
+   Incident              :  active
+   Severity              :  high
+   Latest traffic        :  not high
+   Other active incident :  alone
+
+
+Test Case 12 		(Key = 1.3.1.2.)
+   Incident              :  active
+   Severity              :  high
+   Latest traffic        :  not high
+   Other active incident :  another
+
+
+Test Case 13 		(Key = 1.3.2.1.)
+   Incident              :  active
+   Severity              :  high
+   Latest traffic        :  high traffic
+   Other active incident :  alone
+
+
+Test Case 14 		(Key = 1.3.2.2.)
+   Incident              :  active
+   Severity              :  high
+   Latest traffic        :  high traffic
+   Other active incident :  another
+
