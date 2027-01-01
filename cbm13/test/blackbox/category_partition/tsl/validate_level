@@ -1,0 +1,12 @@
+# Category partition specification for traffic_app.traffic.validate_level
+Level:
+    low.
+    medium.
+    high.
+    None.  [error]
+    not text.  [error]
+    empty.  [error]
+    unknown word.  [error]
+Format:
+    exact.
+    upper case with spaces.
