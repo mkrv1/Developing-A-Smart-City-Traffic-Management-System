@@ -1,30 +1,67 @@
 """Incident reporting and management (member C: mg600).
 
-STARTER FILE: the function bodies are yours to write.
-Rules come from docs/data-formats.md. On bad input, raise ValueError
-with a clear message. Never read or write files here.
-
-Useful:
-    from traffic_app.roads import find_road      # member A, merged first
-    SEVERITIES = ("low", "medium", "high")
+All functions work on the shared ``data`` dict described in
+docs/data-formats.md and raise ValueError with a clear message on bad input.
 """
 
+from typing import Optional
 
-def validate_incident(data, incident):
-    """Validate incident details.                      Story #8, Sprint 1
+from traffic_app.roads import find_road
+from traffic_app.traffic import get_road_traffic
 
-    Output: True if valid.
-    Errors (ValueError):
-        - incident is not a dict
-        - a field is missing: id, road_id, description, severity, active
-        - id is empty, or another incident already has this id
-        - the road does not exist (use find_road)
-        - description is not text, or shorter than 5 / longer than 200
-          characters after trimming
-        - severity is not "low", "medium" or "high"
-        - active is not True or False
+SEVERITIES = ("low", "medium", "high")
+SEVERITY_WEIGHTS = {"low": 1, "medium": 2, "high": 3}
+SEVERITY_PENALTIES = {"low": 0.5, "medium": 1.0}
+INCIDENT_FIELDS = ("id", "road_id", "description", "severity", "active")
+MIN_DESCRIPTION = 5
+MAX_DESCRIPTION = 200
+
+
+def _find_incident(data: dict, incident_id: str) -> dict:
+    """Return the incident with this ID, or raise ValueError."""
+    for incident in data.get("incidents", []):
+        if incident["id"] == incident_id:
+            return incident
+    raise ValueError(f"Incident {incident_id} does not exist.")
+
+
+def validate_incident(data: dict, incident: dict) -> bool:
+    """Return True if the incident is valid.
+
+    Raises ValueError if it is not a dict, a field is missing, the ID is
+    empty or already used, the road does not exist, the trimmed description
+    is not 5 to 200 characters, the severity is unknown, or active is not
+    True or False.
     """
-    raise NotImplementedError("validate_incident")
+    if not isinstance(incident, dict):
+        raise ValueError("Incident must be a dictionary.")
+    missing = [field for field in INCIDENT_FIELDS if field not in incident]
+    if missing:
+        raise ValueError("Incident is missing: " + ", ".join(missing) + ".")
+    if not isinstance(incident["id"], str) or not incident["id"].strip():
+        raise ValueError("Incident ID must be non-empty text.")
+    if any(
+        other["id"] == incident["id"] for other in data.get("incidents", [])
+    ):
+        raise ValueError(f"Incident {incident['id']} already exists.")
+    if find_road(data, incident["road_id"]) is None:
+        raise ValueError(f"Road {incident['road_id']} does not exist.")
+    if not isinstance(incident["description"], str):
+        raise ValueError("Description must be text.")
+    if (
+        not MIN_DESCRIPTION
+        <= len(incident["description"].strip())
+        <= MAX_DESCRIPTION
+    ):
+        raise ValueError(
+            f"Description must be {MIN_DESCRIPTION} to {MAX_DESCRIPTION} "
+            "characters."
+        )
+    if incident["severity"] not in SEVERITIES:
+        raise ValueError("Severity must be low, medium or high.")
+    if not isinstance(incident["active"], bool):
+        raise ValueError("Active must be True or False.")
+    return True
 
 
 def report_incident(data, incident_id, road_id, description, severity):
