@@ -70,15 +70,23 @@ def record_traffic(
     return record
 
 
-def get_road_traffic(data, road_id):
-    """View traffic for one road.                      Story #6, Sprint 1
+def get_road_traffic(data: dict, road_id: str) -> Optional[dict]:
+    """Return a road's latest traffic record, or None if it has none.
 
-    Output: the road's LATEST traffic record (largest updated_at),
-            or None if the road has no records.
-    Errors (ValueError): the road does not exist.
-    Sample data: R1 has two records; the latest is "medium" at 09:30.
+    If two records have the same time, the one recorded last is returned.
+    Raises ValueError if the road does not exist.
     """
-    raise NotImplementedError("get_road_traffic")
+    _require_road(data, road_id)
+    latest = None
+    latest_time = None
+    for record in data.get("traffic", []):
+        if record["road_id"] != road_id:
+            continue
+        record_time = _parse_time(record["updated_at"])
+        if latest is None or record_time >= latest_time:
+            latest = record
+            latest_time = record_time
+    return latest
 
 
 def update_traffic(data, road_id, level, updated_at):

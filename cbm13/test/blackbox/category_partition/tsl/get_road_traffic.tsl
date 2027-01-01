@@ -1,0 +1,30 @@
+
+Test Case 1  		<error>
+   Road :  unknown
+
+
+Test Case 2  		<single>
+   Records for the road :  none
+
+
+Test Case 3  		<single>
+   Records for the road :  one
+
+
+Test Case 4  		(Key = 1.3.1.)
+   Road                 :  existing
+   Records for the road :  several
+   Order                :  newest last
+
+
+Test Case 5  		(Key = 1.3.2.)
+   Road                 :  existing
+   Records for the road :  several
+   Order                :  newest first
+
+
+Test Case 6  		(Key = 1.3.3.)
+   Road                 :  existing
+   Records for the road :  several
+   Order                :  same time
+
