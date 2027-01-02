@@ -1,0 +1,8 @@
+# Category partition specification for traffic_app.incidents.list_active_incidents
+Incidents:
+    none.  [single]
+    some.
+Active:
+    no active.
+    some active.
+    all active.

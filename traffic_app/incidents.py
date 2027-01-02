@@ -102,13 +102,13 @@ def resolve_incident(data: dict, incident_id: str) -> dict:
     return incident
 
 
-def list_active_incidents(data):
-    """List active incidents.                          Story #20, Sprint 2
-
-    Output: incidents with active == True, sorted by id.
-    Sample data: N1, N2, N4.
-    """
-    raise NotImplementedError("list_active_incidents")
+def list_active_incidents(data: dict) -> list:
+    """Return active incidents sorted by ID."""
+    result = []
+    for incident in list_incidents(data):
+        if incident["active"]:
+            result.append(incident)
+    return result
 
 
 def filter_incidents(data, road_id=None, severity=None):
