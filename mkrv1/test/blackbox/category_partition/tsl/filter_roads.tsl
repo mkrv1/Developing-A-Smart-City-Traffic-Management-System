@@ -1,0 +1,64 @@
+
+Test Case 1  		<error>
+   Intersection :  unknown
+
+
+Test Case 2  		<error>
+   Minimum :  negative
+
+
+Test Case 3  		<error>
+   Maximum :  not a number
+
+
+Test Case 4  		<error>
+   Maximum :  below minimum
+
+
+Test Case 5  		(Key = 1.1.1.)
+   Intersection :  any
+   Minimum      :  no minimum
+   Maximum      :  no maximum
+
+
+Test Case 6  		(Key = 1.1.2.)
+   Intersection :  any
+   Minimum      :  no minimum
+   Maximum      :  valid maximum
+
+
+Test Case 7  		(Key = 1.2.1.)
+   Intersection :  any
+   Minimum      :  valid minimum
+   Maximum      :  no maximum
+
+
+Test Case 8  		(Key = 1.2.2.)
+   Intersection :  any
+   Minimum      :  valid minimum
+   Maximum      :  valid maximum
+
+
+Test Case 9  		(Key = 2.1.1.)
+   Intersection :  known
+   Minimum      :  no minimum
+   Maximum      :  no maximum
+
+
+Test Case 10 		(Key = 2.1.2.)
+   Intersection :  known
+   Minimum      :  no minimum
+   Maximum      :  valid maximum
+
+
+Test Case 11 		(Key = 2.2.1.)
+   Intersection :  known
+   Minimum      :  valid minimum
+   Maximum      :  no maximum
+
+
+Test Case 12 		(Key = 2.2.2.)
+   Intersection :  known
+   Minimum      :  valid minimum
+   Maximum      :  valid maximum
+
