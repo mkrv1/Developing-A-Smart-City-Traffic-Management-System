@@ -1,0 +1,28 @@
+
+Test Case 1  		<error>
+   Places :  unknown place
+
+
+Test Case 2  		<error>
+   Places :  same place
+
+
+Test Case 3  		<single>
+   Routes :  no route
+
+
+Test Case 4  		<single>
+   Routes :  one route
+
+
+Test Case 5  		(Key = 1.3.1.)
+   Places :  different known places
+   Routes :  several routes
+   Scores :  different scores
+
+
+Test Case 6  		(Key = 1.3.2.)
+   Places :  different known places
+   Routes :  several routes
+   Scores :  tie
+
