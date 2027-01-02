@@ -111,14 +111,24 @@ def list_active_incidents(data: dict) -> list:
     return result
 
 
-def filter_incidents(data, road_id=None, severity=None):
-    """Filter incidents by road or severity.           Story #21, Sprint 2
+def filter_incidents(
+    data: dict, road_id: Optional[str] = None, severity: Optional[str] = None
+) -> list:
+    """Return incidents matching the road and/or severity, sorted by ID.
 
-    No filters: all incidents. Both filters: an incident must match both.
-    Output sorted by id.
-    Errors (ValueError): severity given but not a valid severity.
+    With no filters, returns all incidents. Raises ValueError if severity is
+    given but is not a valid severity.
     """
-    raise NotImplementedError("filter_incidents")
+    if severity is not None and severity not in SEVERITIES:
+        raise ValueError("Severity must be low, medium or high.")
+    result = []
+    for incident in list_incidents(data):
+        if road_id is not None and incident["road_id"] != road_id:
+            continue
+        if severity is not None and incident["severity"] != severity:
+            continue
+        result.append(incident)
+    return result
 
 
 def route_penalty(data, road_id):
