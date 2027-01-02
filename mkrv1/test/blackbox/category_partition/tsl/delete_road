@@ -1,0 +1,11 @@
+# Category partition specification for traffic_app.roads.delete_road
+Road:
+    existing.
+    unknown.  [error]
+Traffic records:
+    none.
+    some.  [error]
+Incidents:
+    no incidents.
+    resolved only.
+    active.  [error]
