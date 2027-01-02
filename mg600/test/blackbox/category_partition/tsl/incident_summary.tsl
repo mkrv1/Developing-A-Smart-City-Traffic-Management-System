@@ -1,0 +1,32 @@
+
+Test Case 1  		<single>
+   Incidents :  none
+
+
+Test Case 2  		<single>
+   State :  all resolved
+
+
+Test Case 3  		(Key = 2.1.1.)
+   Incidents      :  some
+   State          :  all active
+   Roads affected :  one road
+
+
+Test Case 4  		(Key = 2.1.2.)
+   Incidents      :  some
+   State          :  all active
+   Roads affected :  several roads
+
+
+Test Case 5  		(Key = 2.3.1.)
+   Incidents      :  some
+   State          :  mixed
+   Roads affected :  one road
+
+
+Test Case 6  		(Key = 2.3.2.)
+   Incidents      :  some
+   State          :  mixed
+   Roads affected :  several roads
+
