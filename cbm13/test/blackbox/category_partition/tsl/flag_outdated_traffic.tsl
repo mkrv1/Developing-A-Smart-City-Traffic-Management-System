@@ -1,0 +1,34 @@
+
+Test Case 1  		<error>
+   Now :  not ISO
+
+
+Test Case 2  		<error>
+   Maximum age :  zero
+
+
+Test Case 3  		<error>
+   Maximum age :  negative
+
+
+Test Case 4  		<error>
+   Maximum age :  not a number
+
+
+Test Case 5  		(Key = 1.1.1.)
+   Now           :  ISO text
+   Maximum age   :  valid
+   Latest record :  recent
+
+
+Test Case 6  		(Key = 1.1.2.)
+   Now           :  ISO text
+   Maximum age   :  valid
+   Latest record :  outdated
+
+
+Test Case 7  		(Key = 1.1.3.)
+   Now           :  ISO text
+   Maximum age   :  valid
+   Latest record :  no record
+

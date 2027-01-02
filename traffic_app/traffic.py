@@ -169,13 +169,28 @@ def rank_congested_roads(data, limit=None):
     raise NotImplementedError("rank_congested_roads")
 
 
-def flag_outdated_traffic(data, now, max_age_minutes):
-    """Flag outdated traffic data.                     Story #30, Sprint 3
+def flag_outdated_traffic(
+    data: dict, now: str, max_age_minutes: float
+) -> list:
+    """Return sorted IDs of roads whose latest record is too old.
 
-    Output: sorted list of road IDs whose LATEST update is more than
-            max_age_minutes older than `now`. Roads with no data are not
-            included (find_roads_without_traffic covers those).
-    Errors (ValueError): now is not valid ISO text; max_age_minutes is not
-                         a number or is 0 or less.
+    Too old means more than max_age_minutes before now. Roads with no data
+    are not included. Raises ValueError if now is not valid ISO text or
+    max_age_minutes is not a number greater than 0.
     """
-    raise NotImplementedError("flag_outdated_traffic")
+    current_time = _parse_time(now)
+    if not isinstance(max_age_minutes, (int, float)) or isinstance(
+        max_age_minutes, bool
+    ):
+        raise ValueError("Maximum age must be a number.")
+    if not max_age_minutes > 0:
+        raise ValueError("Maximum age must be greater than 0.")
+    result = []
+    for road in list_roads(data):
+        latest = get_road_traffic(data, road["id"])
+        if latest is None:
+            continue
+        age = current_time - _parse_time(latest["updated_at"])
+        if age.total_seconds() / 60 > max_age_minutes:
+            result.append(road["id"])
+    return result
