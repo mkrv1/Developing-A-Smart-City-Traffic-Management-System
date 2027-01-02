@@ -1,0 +1,46 @@
+
+Test Case 1  		<error>
+   Record :  not a dict
+
+
+Test Case 2  		<error>
+   Record :  field missing
+
+
+Test Case 3  		<error>
+   Road ID :  already used
+
+
+Test Case 4  		<error>
+   Distance :  over maximum
+
+
+Test Case 5  		<error>
+   Distance :  negative
+
+
+Test Case 6  		<error>
+   Distance :  text
+
+
+Test Case 7  		<error>
+   Distance :  True or False
+
+
+Test Case 8  		<error>
+   Start :  unknown
+
+
+Test Case 9  		(Key = 1.1.1.1.)
+   Record   :  complete
+   Road ID  :  new
+   Distance :  normal
+   Start    :  known
+
+
+Test Case 10 		(Key = 1.1.2.1.)
+   Record   :  complete
+   Road ID  :  new
+   Distance :  maximum
+   Start    :  known
+

@@ -102,18 +102,38 @@ def connect_road(data: dict, road_id: str, start: str, end: str) -> dict:
     return road
 
 
-def validate_road(data, road):
-    """Reject duplicate or invalid road data.          Story #15, Sprint 2
+def validate_road(data: dict, road: dict) -> bool:
+    """Reject duplicate or invalid road data.
 
-    Output: True if valid.
-    Errors (ValueError):
-        - road is not a dict, or a field in ROAD_FIELDS is missing
-        - id or name is empty
-        - distance is not a number or not in (0, 100]
-        - start equals end, or either intersection does not exist
-        - another road already has this id
+    Returns True if the road is valid. Raises ValueError if the road is not
+    a dict, a field is missing, the ID or name is empty, the distance is not
+    a number in (0, MAX_DISTANCE_KM], start equals end, an intersection does
+    not exist, or another road already has this ID.
     """
-    raise NotImplementedError("validate_road")
+    if not isinstance(road, dict):
+        raise ValueError("Road must be a dictionary.")
+    missing = [field for field in ROAD_FIELDS if field not in road]
+    if missing:
+        raise ValueError("Road is missing: " + ", ".join(missing) + ".")
+    if not _is_text(road["id"]):
+        raise ValueError("Road ID must be non-empty text.")
+    if not _is_text(road["name"]):
+        raise ValueError("Road name must be non-empty text.")
+    if not _is_number(road["distance"]):
+        raise ValueError("Distance must be a number.")
+    if not 0 < road["distance"] <= MAX_DISTANCE_KM:
+        raise ValueError(
+            "Distance must be greater than 0 and at most "
+            f"{MAX_DISTANCE_KM} km."
+        )
+    if road["start"] == road["end"]:
+        raise ValueError("A road must connect two different intersections.")
+    for key in ("start", "end"):
+        if not _intersection_exists(data, road[key]):
+            raise ValueError(f"Intersection {road[key]} does not exist.")
+    if any(other["id"] == road["id"] for other in data.get("roads", [])):
+        raise ValueError(f"Road {road['id']} already exists.")
+    return True
 
 
 def update_road(data, road_id, changes):
