@@ -145,16 +145,24 @@ def find_roads_without_traffic(data: dict) -> list:
     return result
 
 
-def apply_incident_effects(data, road_id):
-    """Add incident effects to congestion.             Story #28, Sprint 3
+def apply_incident_effects(data: dict, road_id: str) -> dict:
+    """Return a road's congestion score including its active incidents.
 
-    base  = latest level score: low 1, medium 2, high 3, no data 0
-    extra = 1 for each ACTIVE incident on this road (read data["incidents"])
-    score = base + extra, but never more than 5
-    Output: {"road_id": ..., "base": ..., "extra": ..., "score": ...}
-    Errors (ValueError): the road does not exist.
+    base is the latest level score (0 with no data), extra is 1 per active
+    incident, and score is their sum capped at MAX_CONGESTION_SCORE.
+    Raises ValueError if the road does not exist.
     """
-    raise NotImplementedError("apply_incident_effects")
+    latest = get_road_traffic(data, road_id)
+    if latest is None:
+        base = 0
+    else:
+        base = LEVEL_SCORES[latest["level"]]
+    extra = 0
+    for incident in data.get("incidents", []):
+        if incident["road_id"] == road_id and incident["active"]:
+            extra += 1
+    score = min(base + extra, MAX_CONGESTION_SCORE)
+    return {"road_id": road_id, "base": base, "extra": extra, "score": score}
 
 
 def rank_congested_roads(data: dict, limit: Optional[int] = None) -> list:
