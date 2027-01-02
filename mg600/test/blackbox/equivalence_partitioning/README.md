@@ -2,7 +2,7 @@
 
 Divide each input into valid and invalid classes, then test one value from each class.
 
-Taught in: Lecture 8
+Taught in: Lecture 8 and Lab 8
 
 Run from the project folder:
 

@@ -10,7 +10,7 @@ Run from the project folder:
 python -m unittest discover -s mkrv1/test/blackbox/category_partition -t . -v
 ```
 
-`tsl/` holds the specification of each function and, in the `.tsl` file next to it, the frames that TSLgenerator produced. To make the frames again on the lab computer:
+`tsl/` holds the specification of each function and, in the `.tsl` file next to it, the frames that TSLgenerator produced. To make the frames again on the Linux lab computer (the main README has the Windows and Mac commands):
 
 ```
 cd mkrv1/test/blackbox/category_partition/tsl
