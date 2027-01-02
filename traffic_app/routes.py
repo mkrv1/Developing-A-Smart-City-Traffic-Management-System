@@ -142,14 +142,16 @@ def alternative_route(data: dict, start: str, end: str) -> Optional[dict]:
     return ranked[1]
 
 
-def explain_no_route(data, start, end):
-    """Explain why no route is available.              Story #36, Sprint 3
-
-    Output: a message, checked in this order:
-        - "Unknown intersection: <id>."
-        - "Start and end are the same."
-        - "No roads connect <start> and <end>."   (no route even ignoring incidents)
-        - "All routes are blocked by incidents."  (routes exist, all blocked)
-        - "A route is available."
-    """
-    raise NotImplementedError("explain_no_route")
+def explain_no_route(data: dict, start: str, end: str) -> str:
+    """Return a message saying why there is no route, or that there is one."""
+    road_map = build_road_map(data)
+    for place in (start, end):
+        if place not in road_map:
+            return f"Unknown intersection: {place}."
+    if start == end:
+        return "Start and end are the same."
+    if not find_routes(dict(data, incidents=[]), start, end):
+        return f"No roads connect {start} and {end}."
+    if not find_routes(data, start, end):
+        return "All routes are blocked by incidents."
+    return "A route is available."
