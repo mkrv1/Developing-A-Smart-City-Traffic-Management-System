@@ -1,0 +1,46 @@
+
+Test Case 1  		<error>
+   Limit :  zero
+
+
+Test Case 2  		<error>
+   Limit :  negative
+
+
+Test Case 3  		<error>
+   Limit :  not whole
+
+
+Test Case 4  		<error>
+   Limit :  True or False
+
+
+Test Case 5  		(Key = 1.1.)
+   Limit  :  not given
+   Scores :  different
+
+
+Test Case 6  		(Key = 1.2.)
+   Limit  :  not given
+   Scores :  some equal
+
+
+Test Case 7  		(Key = 2.1.)
+   Limit  :  below number of roads
+   Scores :  different
+
+
+Test Case 8  		(Key = 2.2.)
+   Limit  :  below number of roads
+   Scores :  some equal
+
+
+Test Case 9  		(Key = 3.1.)
+   Limit  :  above number of roads
+   Scores :  different
+
+
+Test Case 10 		(Key = 3.2.)
+   Limit  :  above number of roads
+   Scores :  some equal
+
