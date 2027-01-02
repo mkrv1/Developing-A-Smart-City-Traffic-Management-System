@@ -1,0 +1,64 @@
+
+Test Case 1  		<error>
+   Road :  unknown
+
+
+Test Case 2  		(Key = 1.1.1.)
+   Road               :  existing
+   Active incidents   :  none
+   Resolved incidents :  no resolved
+
+
+Test Case 3  		(Key = 1.1.2.)
+   Road               :  existing
+   Active incidents   :  none
+   Resolved incidents :  a resolved high
+
+
+Test Case 4  		(Key = 1.2.1.)
+   Road               :  existing
+   Active incidents   :  low
+   Resolved incidents :  no resolved
+
+
+Test Case 5  		(Key = 1.2.2.)
+   Road               :  existing
+   Active incidents   :  low
+   Resolved incidents :  a resolved high
+
+
+Test Case 6  		(Key = 1.3.1.)
+   Road               :  existing
+   Active incidents   :  medium
+   Resolved incidents :  no resolved
+
+
+Test Case 7  		(Key = 1.3.2.)
+   Road               :  existing
+   Active incidents   :  medium
+   Resolved incidents :  a resolved high
+
+
+Test Case 8  		(Key = 1.4.1.)
+   Road               :  existing
+   Active incidents   :  low and medium
+   Resolved incidents :  no resolved
+
+
+Test Case 9  		(Key = 1.4.2.)
+   Road               :  existing
+   Active incidents   :  low and medium
+   Resolved incidents :  a resolved high
+
+
+Test Case 10 		(Key = 1.5.1.)
+   Road               :  existing
+   Active incidents   :  high
+   Resolved incidents :  no resolved
+
+
+Test Case 11 		(Key = 1.5.2.)
+   Road               :  existing
+   Active incidents   :  high
+   Resolved incidents :  a resolved high
+

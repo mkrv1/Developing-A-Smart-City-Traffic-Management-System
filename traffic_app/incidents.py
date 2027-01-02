@@ -131,18 +131,22 @@ def filter_incidents(
     return result
 
 
-def route_penalty(data, road_id):
-    """Calculate the route penalty caused by incidents. Story #31, Sprint 3
+def route_penalty(data: dict, road_id: str) -> Optional[float]:
+    """Return the extra km a road's active incidents add to a route.
 
-    Looks only at ACTIVE incidents on this road:
-        - any active "high" incident -> road is blocked: return None
-        - otherwise add 0.5 for each "low" and 1.0 for each "medium"
-        - no active incidents -> 0.0
-    Errors (ValueError): the road does not exist.
-    Member D's routing treats None as "cannot use this road".
-    Sample data: R1 -> 1.0, R4 -> None, R6 -> 0.5, R2 -> 0.0 (N3 resolved).
+    Returns None if an active high-severity incident blocks the road.
+    Raises ValueError if the road does not exist.
     """
-    raise NotImplementedError("route_penalty")
+    if find_road(data, road_id) is None:
+        raise ValueError(f"Road {road_id} does not exist.")
+    penalty = 0.0
+    for incident in list_active_incidents(data):
+        if incident["road_id"] != road_id:
+            continue
+        if incident["severity"] == "high":
+            return None
+        penalty += SEVERITY_PENALTIES[incident["severity"]]
+    return penalty
 
 
 def incident_priority(data: dict, incident_id: str) -> str:

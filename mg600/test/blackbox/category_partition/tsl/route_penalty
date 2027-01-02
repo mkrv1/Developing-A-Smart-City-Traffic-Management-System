@@ -1,0 +1,13 @@
+# Category partition specification for traffic_app.incidents.route_penalty
+Road:
+    existing.
+    unknown.  [error]
+Active incidents:
+    none.
+    low.
+    medium.
+    low and medium.
+    high.
+Resolved incidents:
+    no resolved.
+    a resolved high.
